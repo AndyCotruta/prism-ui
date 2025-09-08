@@ -1,0 +1,108 @@
+@using Prism.Blazor.Components.Base
+@using Prism.Blazor.Enums.Actions
+@inherits PrismComponentBase
+
+<button type="@HtmlType"
+        class="@GetButtonClasses()"
+        disabled="@Disabled"
+        @onclick="HandleClick"
+        @attributes="BuildAttributes()">
+    
+    @if (!string.IsNullOrEmpty(LeadingIcon))
+    {
+        <span class="@GetIconClasses()">
+            @LeadingIcon
+        </span>
+    }
+    
+    <span class="@GetTextClasses()">
+        @if (ChildContent != null)
+        {
+            @ChildContent
+        }
+        else
+        {
+            @Text
+        }
+    </span>
+</button>
+
+@code {
+    private string GetButtonClasses()
+    {
+        var baseClasses = "inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50";
+        
+        return BuildCssClass(baseClasses, 
+            GetVariantClasses(),
+            GetSizeClasses(), 
+            GetShapeClasses(),
+            GetStateClasses());
+    }
+
+    private string GetVariantClasses()
+    {
+        return Variant switch
+        {
+            ButtonVariant.Filled => "bg-primary text-on-primary hover:bg-primary/90 shadow-sm hover:shadow-md",
+            ButtonVariant.Outlined => "border-2 border-outline bg-transparent text-primary hover:bg-primary/10",
+            ButtonVariant.Text => "bg-transparent text-primary hover:bg-primary/10",
+            ButtonVariant.Elevated => "bg-surface text-primary shadow-md hover:shadow-lg hover:bg-primary/10",
+            ButtonVariant.Tonal => "bg-secondary-container text-on-secondary-container hover:bg-secondary-container/80",
+            _ => ""
+        };
+    }
+
+    private string GetSizeClasses()
+    {
+        return Size switch
+        {
+            ButtonSize.ExtraSmall => "px-2 py-1 text-xs min-h-[24px]",
+            ButtonSize.Small => "px-3 py-1.5 text-sm min-h-[32px]",
+            ButtonSize.Medium => "px-4 py-2 text-base min-h-[40px]",
+            ButtonSize.Large => "px-6 py-3 text-lg min-h-[48px]",
+            ButtonSize.ExtraLarge => "px-8 py-4 text-xl min-h-[56px]",
+            _ => ""
+        };
+    }
+
+    private string GetShapeClasses()
+    {
+        return Shape switch
+        {
+            ButtonShape.Round => "rounded-full",
+            ButtonShape.Square => "rounded-md",
+            _ => ""
+        };
+    }
+
+    private string GetStateClasses()
+    {
+        var classes = new List<string>();
+        
+        if (Disabled)
+            classes.Add("opacity-50 cursor-not-allowed");
+        
+        if (Type == ButtonType.Toggle && IsPressed)
+            classes.Add("bg-primary text-on-primary");
+            
+        return string.Join(" ", classes);
+    }
+
+    private string GetIconClasses()
+    {
+        return Size switch
+        {
+            ButtonSize.ExtraSmall => "text-xs mr-1",
+            ButtonSize.Small => "text-sm mr-1.5", 
+            ButtonSize.Medium => "text-base mr-2",
+            ButtonSize.Large => "text-lg mr-2.5",
+            ButtonSize.ExtraLarge => "text-xl mr-3",
+            _ => "mr-2"
+        };
+    }
+
+    private string GetTextClasses()
+    {
+        return "whitespace-nowrap";
+    }
+}

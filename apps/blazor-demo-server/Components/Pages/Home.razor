@@ -1,25 +1,70 @@
 ﻿@page "/"
+@using Prism.Blazor.Components.Actions
+@using Prism.Blazor.Components.Theme
+@using Prism.Blazor.Enums.Actions
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
-    <div style="padding: 20px; background: var(--color-primary); color: var(--color-on-primary); border-radius: 8px; text-align: center;">
-        <h3 style="margin: 0 0 10px 0; font-weight: 600;">Primary</h3>
-        <p style="margin: 0; opacity: 0.9; font-size: 14px;">Main brand color</p>
-    </div>
-    <div style="padding: 20px; background: var(--color-secondary); color: var(--color-on-secondary); border-radius: 8px; text-align: center;">
-        <h3 style="margin: 0 0 10px 0; font-weight: 600;">Secondary</h3>
-        <p style="margin: 0; opacity: 0.9; font-size: 14px;">Supporting color</p>
-    </div>
-    <div style="padding: 20px; background: var(--color-tertiary); color: var(--color-on-tertiary); border-radius: 8px; text-align: center;">
-        <h3 style="margin: 0 0 10px 0; font-weight: 600;">Tertiary</h3>
-        <p style="margin: 0; opacity: 0.9; font-size: 14px;">Accent color</p>
-    </div>
-    <div style="padding: 20px; background: var(--color-error); color: var(--color-on-error); border-radius: 8px; text-align: center;">
-        <h3 style="margin: 0 0 10px 0; font-weight: 600;">Error</h3>
-        <p style="margin: 0; opacity: 0.9; font-size: 14px;">Error states</p>
-    </div>
-</div>
+<PageTitle>Prism UI - Button Demo</PageTitle>
 
-<div style="margin-top: 30px; padding: 20px; background: var(--color-surface-variant); color: var(--color-on-surface-variant); border-radius: 8px;">
-    <h3 style="margin: 0 0 10px 0;">Surface Variant</h3>
-    <p style="margin: 0;">This shows how secondary surfaces look with the current theme. Try changing the primary color and switching between light/dark modes to see the full Material You color system in action.</p>
-</div>
+<PrismThemeProvider PrimaryColor="#6750a4" DarkMode="false">
+    <div class="min-h-screen bg-background text-on-background p-8">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl font-bold text-primary mb-8">Prism UI Button Demo</h1>
+            
+            <div class="space-y-8">
+                
+                <!-- Button Variants -->
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">Button Variants</h2>
+                    <div class="flex flex-wrap gap-4">
+                        <PrismButton Variant="ButtonVariant.Filled" Text="Filled" />
+                        <PrismButton Variant="ButtonVariant.Outlined" Text="Outlined" />
+                        <PrismButton Variant="ButtonVariant.Text" Text="Text" />
+                        <PrismButton Variant="ButtonVariant.Elevated" Text="Elevated" />
+                        <PrismButton Variant="ButtonVariant.Tonal" Text="Tonal" />
+                    </div>
+                </section>
+
+                <!-- Button Sizes -->
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">Button Sizes</h2>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <PrismButton Size="ButtonSize.ExtraSmall" Text="Extra Small" />
+                        <PrismButton Size="ButtonSize.Small" Text="Small" />
+                        <PrismButton Size="ButtonSize.Medium" Text="Medium" />
+                        <PrismButton Size="ButtonSize.Large" Text="Large" />
+                        <PrismButton Size="ButtonSize.ExtraLarge" Text="Extra Large" />
+                    </div>
+                </section>
+
+                <!-- Button Shapes -->
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">Button Shapes</h2>
+                    <div class="flex gap-4">
+                        <PrismButton Shape="ButtonShape.Round" Text="Round Button" />
+                        <PrismButton Shape="ButtonShape.Square" Text="Square Button" />
+                    </div>
+                </section>
+
+                <!-- Buttons with Icons -->
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">Buttons with Leading Icons</h2>
+                    <div class="flex gap-4">
+                        <PrismButton LeadingIcon="→" Text="Next" />
+                        <PrismButton LeadingIcon="+" Text="Add Item" Variant="ButtonVariant.Outlined" />
+                        <PrismButton LeadingIcon="★" Text="Favorite" Variant="ButtonVariant.Tonal" />
+                    </div>
+                </section>
+
+                <!-- Disabled Buttons -->
+                <section>
+                    <h2 class="text-2xl font-semibold mb-4">Disabled State</h2>
+                    <div class="flex gap-4">
+                        <PrismButton Text="Disabled Filled" Disabled="true" />
+                        <PrismButton Text="Disabled Outlined" Variant="ButtonVariant.Outlined" Disabled="true" />
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+</PrismThemeProvider>
