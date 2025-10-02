@@ -24,3 +24,24 @@
   --color-on-surface: #111827;
   --color-outline: #6b7280;
 }
+
+span.icon-20 {
+  font-size: 20px;
+  font-variation-settings: "OPSZ" 20;
+}
+span.icon-24 {
+  font-size: 24px;
+  font-variation-settings: "OPSZ" 24;
+}
+span.icon-32 {
+  font-size: 32px;
+  font-variation-settings: "OPSZ" 32;
+}
+span.icon-40 {
+  font-size: 40px;
+  font-variation-settings: "OPSZ" 40;
+}
+span.icon-48 {
+  font-size: 48px;
+  font-variation-settings: "OPSZ" 48;
+}

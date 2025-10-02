@@ -27,7 +27,7 @@ public partial class PrismButton
     /// <summary>
     /// Button size.
     /// </summary>
-    [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Medium;
+    [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Small;
 
     /// <summary>
     /// Button shape.

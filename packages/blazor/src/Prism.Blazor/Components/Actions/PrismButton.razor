@@ -1,6 +1,12 @@
 @using Prism.Blazor.Components.Base
 @using Prism.Blazor.Enums.Actions
+
 @inherits PrismComponentBase
+
+@if (!string.IsNullOrEmpty(LeadingIcon))
+{
+    <link rel="stylesheet" href="@GetIconHref()" />
+}
 
 <button type="@HtmlType"
         class="@GetButtonClasses()"
@@ -10,8 +16,8 @@
     
     @if (!string.IsNullOrEmpty(LeadingIcon))
     {
-        <span class="@GetIconClasses()">
-            @LeadingIcon
+        <span class="@GetIconClasses() material-symbols-outlined">
+            @(LeadingIcon)
         </span>
     }
     
@@ -28,9 +34,15 @@
 </button>
 
 @code {
+    private string GetIconHref(){
+        string generatedHref = $"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&icon_name={LeadingIcon}&display=block";
+        Console.WriteLine($"Generated Href: {generatedHref}");
+        return generatedHref;
+    } 
+
     private string GetButtonClasses()
     {
-        var baseClasses = "inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50";
+        var baseClasses = "cursor-pointer inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50";
         
         return BuildCssClass(baseClasses, 
             GetVariantClasses(),
@@ -56,11 +68,11 @@
     {
         return Size switch
         {
-            ButtonSize.ExtraSmall => "px-2 py-1 text-xs min-h-[24px]",
-            ButtonSize.Small => "px-3 py-1.5 text-sm min-h-[32px]",
-            ButtonSize.Medium => "px-4 py-2 text-base min-h-[40px]",
-            ButtonSize.Large => "px-6 py-3 text-lg min-h-[48px]",
-            ButtonSize.ExtraLarge => "px-8 py-4 text-xl min-h-[56px]",
+            ButtonSize.ExtraSmall => "px-[12px] font-[500] text-[14px] leading-[20px] h-[32px]",
+            ButtonSize.Small => "px-[16px] font-[500] text-[14px] leading-[20px] h-[40px]",
+            ButtonSize.Medium => "px-[24px] font-[500] text-[16px] leading-[24px] h-[56px]",
+            ButtonSize.Large => "px-[48px] font-[400] text-[24px] leading-[32px] h-[96px]",
+            ButtonSize.ExtraLarge => "px-[64px] font-[400] text-[32px] leading-[40px] h-[136px]",
             _ => ""
         };
     }
@@ -92,12 +104,12 @@
     {
         return Size switch
         {
-            ButtonSize.ExtraSmall => "text-xs mr-1",
-            ButtonSize.Small => "text-sm mr-1.5", 
-            ButtonSize.Medium => "text-base mr-2",
-            ButtonSize.Large => "text-lg mr-2.5",
-            ButtonSize.ExtraLarge => "text-xl mr-3",
-            _ => "mr-2"
+            ButtonSize.ExtraSmall => "icon-20 mr-[4px]",
+            ButtonSize.Small => "icon-20 mr-[8px]", 
+            ButtonSize.Medium => "icon-24 mr-[8px]",
+            ButtonSize.Large => "icon-32 mr-[12px]",
+            ButtonSize.ExtraLarge => "icon-40 mr-[16px]",
+            _ => "icon-20 mr-[8px]"
         };
     }
 

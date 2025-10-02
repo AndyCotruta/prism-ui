@@ -32,7 +32,7 @@
   },
   "dependencies": {
     "@material/material-color-utilities": "^0.3.0",
-    "@tailwindcss/cli": "^4.1.12",
-    "tailwindcss": "^4.1.12"
+    "@tailwindcss/cli": "^4.1.14",
+    "tailwindcss": "^4.1.14"
   }
 }

@@ -16,11 +16,11 @@
                 <section>
                     <h2 class="text-2xl font-semibold mb-4">Button Variants</h2>
                     <div class="flex flex-wrap gap-4">
-                        <PrismButton Variant="ButtonVariant.Filled" Text="Filled" />
-                        <PrismButton Variant="ButtonVariant.Outlined" Text="Outlined" />
-                        <PrismButton Variant="ButtonVariant.Text" Text="Text" />
-                        <PrismButton Variant="ButtonVariant.Elevated" Text="Elevated" />
-                        <PrismButton Variant="ButtonVariant.Tonal" Text="Tonal" />
+                        <PrismButton Variant="ButtonVariant.Filled" LeadingIcon="home" Text="Filled" />
+                        <PrismButton Variant="ButtonVariant.Outlined" LeadingIcon="home" Text="Outlined" />
+                        <PrismButton Variant="ButtonVariant.Text" LeadingIcon="home" Text="Text" />
+                        <PrismButton Variant="ButtonVariant.Elevated" LeadingIcon="home" Text="Elevated" />
+                        <PrismButton Variant="ButtonVariant.Tonal" LeadingIcon="home" Text="Tonal" />
                     </div>
                 </section>
 
@@ -28,11 +28,11 @@
                 <section>
                     <h2 class="text-2xl font-semibold mb-4">Button Sizes</h2>
                     <div class="flex flex-wrap items-center gap-4">
-                        <PrismButton Size="ButtonSize.ExtraSmall" Text="Extra Small" />
-                        <PrismButton Size="ButtonSize.Small" Text="Small" />
-                        <PrismButton Size="ButtonSize.Medium" Text="Medium" />
-                        <PrismButton Size="ButtonSize.Large" Text="Large" />
-                        <PrismButton Size="ButtonSize.ExtraLarge" Text="Extra Large" />
+                        <PrismButton Size="ButtonSize.ExtraSmall" LeadingIcon="home" Text="Extra Small" />
+                        <PrismButton Size="ButtonSize.Small" LeadingIcon="home" Text="Small" />
+                        <PrismButton Size="ButtonSize.Medium" LeadingIcon="home" Text="Medium" />
+                        <PrismButton Size="ButtonSize.Large" LeadingIcon="home" Text="Large" />
+                        <PrismButton Size="ButtonSize.ExtraLarge" LeadingIcon="home" Text="Extra Large" />
                     </div>
                 </section>
 
@@ -40,8 +40,8 @@
                 <section>
                     <h2 class="text-2xl font-semibold mb-4">Button Shapes</h2>
                     <div class="flex gap-4">
-                        <PrismButton Shape="ButtonShape.Round" Text="Round Button" />
-                        <PrismButton Shape="ButtonShape.Square" Text="Square Button" />
+                        <PrismButton Shape="ButtonShape.Round" LeadingIcon="home" Text="Round Button" />
+                        <PrismButton Shape="ButtonShape.Square" LeadingIcon="home" Text="Square Button" />
                     </div>
                 </section>
 
@@ -49,9 +49,12 @@
                 <section>
                     <h2 class="text-2xl font-semibold mb-4">Buttons with Leading Icons</h2>
                     <div class="flex gap-4">
-                        <PrismButton LeadingIcon="→" Text="Next" />
-                        <PrismButton LeadingIcon="+" Text="Add Item" Variant="ButtonVariant.Outlined" />
-                        <PrismButton LeadingIcon="★" Text="Favorite" Variant="ButtonVariant.Tonal" />
+                        <PrismButton LeadingIcon="home" Text="Home" />
+                        <PrismButton LeadingIcon="arrow_forward" Text="Next" />
+                        <PrismButton LeadingIcon="garage" Text="Garage" />
+                        <PrismButton LeadingIcon="subway" Text="Subway" />
+                        <PrismButton LeadingIcon="moped" Text="Moped" />
+                        <PrismButton LeadingIcon="star" Text="Favorite" />
                     </div>
                 </section>
 
@@ -59,8 +62,8 @@
                 <section>
                     <h2 class="text-2xl font-semibold mb-4">Disabled State</h2>
                     <div class="flex gap-4">
-                        <PrismButton Text="Disabled Filled" Disabled="true" />
-                        <PrismButton Text="Disabled Outlined" Variant="ButtonVariant.Outlined" Disabled="true" />
+                        <PrismButton LeadingIcon="home" Text="Disabled Filled" Disabled="true" />
+                        <PrismButton LeadingIcon="home" Text="Disabled Outlined" Variant="ButtonVariant.Outlined" Disabled="true" />
                     </div>
                 </section>
 
