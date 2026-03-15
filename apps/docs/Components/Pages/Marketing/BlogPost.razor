@@ -1,0 +1,308 @@
+@page "/blog/{Slug}"
+@layout MarketingLayout
+@inject IJSRuntime JSRuntime
+
+<PageTitle>@(_post is not null ? $"{_post.Title} — Prism UI Blog" : "Post Not Found — Prism UI")</PageTitle>
+
+@if (_post is null)
+{
+    @* ═══════════════════════════════════════════════════════════════
+       POST NOT FOUND
+       ═══════════════════════════════════════════════════════════════ *@
+    <section class="mx-auto max-w-3xl px-4 py-32 text-center sm:px-6 lg:px-8">
+        <span class="material-symbols-outlined text-on-surface-variant/30" style="font-size: 80px;">article</span>
+        <h1 class="mt-6 text-3xl font-extrabold tracking-tight text-on-surface">
+            Post not found
+        </h1>
+        <p class="mx-auto mt-4 max-w-md text-on-surface-variant">
+            The post you're looking for doesn't exist or may have been moved.
+        </p>
+        <a href="/blog"
+           class="mt-8 inline-flex items-center gap-2 rounded-xl border border-outline px-6 py-3 font-semibold text-on-surface transition-all duration-200 hover:bg-on-surface/5 no-underline">
+            <span class="material-symbols-outlined icon-20">arrow_back</span>
+            Back to Blog
+        </a>
+    </section>
+}
+else
+{
+    @* ═══════════════════════════════════════════════════════════════
+       ARTICLE HEADER
+       ═══════════════════════════════════════════════════════════════ *@
+    <section class="relative overflow-hidden">
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+            <div class="h-[400px] w-[600px] rounded-full bg-primary/8 blur-[100px]"></div>
+        </div>
+
+        <div class="relative mx-auto max-w-3xl px-4 pb-12 pt-16 sm:px-6 lg:px-8">
+            <div data-animate="fade-up">
+                <a href="/blog"
+                   class="inline-flex items-center gap-1.5 text-sm text-on-surface-variant hover:text-on-surface transition-colors no-underline mb-8 block">
+                    <span class="material-symbols-outlined icon-16">arrow_back</span>
+                    Back to Blog
+                </a>
+
+                @* Tags *@
+                <div class="flex flex-wrap gap-2 mb-5">
+                    @foreach (var tag in _post.Tags)
+                    {
+                        <span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                            @tag
+                        </span>
+                    }
+                </div>
+
+                <h1 class="text-4xl font-extrabold tracking-tight leading-tight text-on-surface md:text-5xl">
+                    @_post.Title
+                </h1>
+
+                <p class="mt-5 text-xl leading-relaxed text-on-surface-variant">
+                    @_post.Excerpt
+                </p>
+
+                @* Author + date *@
+                <div class="mt-8 flex items-center gap-4 border-t border-outline/10 pt-6">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary">
+                        @(_post.Author.Length > 0 ? _post.Author[0].ToString() : "A")
+                    </div>
+                    <div>
+                        <p class="font-semibold text-on-surface">@_post.Author</p>
+                        <p class="text-sm text-on-surface-variant">@_post.Date.ToString("MMMM d, yyyy")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ═══════════════════════════════════════════════════════════════
+       ARTICLE BODY
+       ═══════════════════════════════════════════════════════════════ *@
+    <article class="mx-auto max-w-3xl px-4 pb-24 sm:px-6 lg:px-8">
+        <div data-animate="fade-up" class="prose-article">
+            @switch (Slug)
+            {
+                case "introducing-prism-ui":
+                    <p>
+                        After months of development, we are thrilled to announce the public alpha of Prism UI —
+                        a cross-framework design system that brings Google's Material You theming to Blazor,
+                        React, and Vue. Starting today, you can install the Blazor package and start building
+                        beautifully themed interfaces with a single seed color.
+                    </p>
+
+                    <h2>What is Prism UI?</h2>
+                    <p>
+                        Prism UI is a component library built around the principles of Material Design 3.
+                        At its core is a powerful theming engine: you provide one primary color, and Prism
+                        automatically generates a full palette — including secondary and tertiary roles, all
+                        surface tones, and both light and dark variants — using Google's HCT (Hue, Chroma,
+                        Tone) color space algorithm.
+                    </p>
+                    <p>
+                        The result is a UI that feels polished and cohesive out of the box. Every component
+                        uses these tokens consistently, so your app always looks intentional and on-brand —
+                        whether you are building a productivity tool, a marketing site, or a consumer app.
+                    </p>
+
+                    <h2>Why Blazor first?</h2>
+                    <p>
+                        Blazor Server and WebAssembly have matured significantly, but the ecosystem for
+                        premium, opinionated component libraries is still catching up. We saw an opportunity
+                        to bring the quality of Material Design to the .NET community with a native Blazor
+                        experience — strongly typed, IntelliSense-friendly, and built with the patterns
+                        Blazor developers expect.
+                    </p>
+                    <p>
+                        React and Vue support are on our roadmap. The design tokens and component contracts
+                        are framework-agnostic by design — the same visual language will translate cleanly
+                        across all target frameworks.
+                    </p>
+
+                    <h2>What is available in alpha?</h2>
+                    <p>
+                        The initial release includes <code>PrismButton</code> with five variants (Filled,
+                        Outlined, Text, Elevated, Tonal), five sizes, two shape options, and full toggle
+                        support. The <code>PrismThemeProvider</code> handles theme generation and injects
+                        CSS custom properties that power the entire token system. Dark mode works
+                        automatically based on system preference or a manual toggle.
+                    </p>
+                    <p>
+                        This is just the beginning. We have an extensive component roadmap and we're
+                        releasing frequently. Follow us on GitHub and star the repository to stay updated.
+                    </p>
+                    break;
+
+                case "why-material-you":
+                    <p>
+                        When we set out to build Prism UI, the first question we asked was: which design
+                        system should we base it on? We evaluated several options — from bare-bones token
+                        systems to fully opinionated frameworks. In the end, Material You was the clear
+                        answer. Here's why.
+                    </p>
+
+                    <h2>Personalization as a first-class feature</h2>
+                    <p>
+                        Material You — the design language behind Material Design 3 — was built with one
+                        central idea: every user's experience should feel personal. Traditional design
+                        systems give you a fixed palette. Material You gives you an algorithm. You provide
+                        a seed color, and the system generates a harmonious palette that adapts to that
+                        color while ensuring accessible contrast at every tone.
+                    </p>
+                    <p>
+                        This is powered by the HCT (Hue, Chroma, Tone) color space, which is perceptually
+                        uniform — meaning equal numeric changes produce equal perceived changes. The result
+                        is that every generated palette looks good by construction, with no need for manual
+                        tweaking or WCAG auditing.
+                    </p>
+
+                    <h2>The token system</h2>
+                    <p>
+                        Material You defines a semantic token vocabulary — <code>primary</code>,
+                        <code>on-primary</code>, <code>surface</code>, <code>on-surface</code>,
+                        <code>surface-variant</code>, and many more. These tokens map to roles, not colors,
+                        which means your components describe their intent rather than their appearance.
+                        A button can say "I use primary background with on-primary text" and it will
+                        automatically look correct for any seed color and in both light and dark mode.
+                    </p>
+                    <p>
+                        In Prism UI, we map these tokens to Tailwind CSS utility classes, so you write
+                        <code>bg-primary</code> and <code>text-on-surface</code> just like any other
+                        Tailwind color — except these values respond to the current theme automatically.
+                    </p>
+
+                    <h2>Why not build our own system?</h2>
+                    <p>
+                        We considered it. But Material You has something invaluable: years of design
+                        research, real-world validation across billions of Android devices, and a
+                        comprehensive specification that covers every edge case. Building on top of that
+                        foundation means we inherit its rigor. Our job is to make it accessible
+                        to web developers, not to reinvent the underlying science.
+                    </p>
+                    break;
+
+                case "building-cross-framework":
+                    <p>
+                        One of the most common questions we get is: "How do you plan to maintain the same
+                        component library for three completely different frameworks?" It's a fair question.
+                        The naive approach — maintaining three separate codebases — is unsustainable.
+                        Here's how we're thinking about it.
+                    </p>
+
+                    <h2>Design tokens as the source of truth</h2>
+                    <p>
+                        The foundation of Prism UI is its token system. CSS custom properties like
+                        <code>--md-sys-color-primary</code> are the shared language between frameworks.
+                        Whether a component is written in Razor, JSX, or a Vue single-file component,
+                        it references the same tokens. This means the visual output is identical
+                        across all frameworks — the theme engine only needs to run once.
+                    </p>
+                    <p>
+                        This architecture also means dark mode, custom seed colors, and any future
+                        theming features automatically work for all frameworks the moment they're
+                        implemented in the token layer.
+                    </p>
+
+                    <h2>A single specification, multiple implementations</h2>
+                    <p>
+                        Each component has a specification that describes its props interface,
+                        its visual states (default, hover, focus, pressed, disabled), and its
+                        accessibility contract. The Blazor implementation is the reference; the
+                        React and Vue implementations will follow the same specification.
+                    </p>
+                    <p>
+                        This doesn't mean copy-pasting code — each framework has its own idioms.
+                        A Blazor component uses C# parameters and render fragments. A React component
+                        uses TypeScript props and JSX. But they produce the same visual result
+                        and the same semantic HTML structure.
+                    </p>
+
+                    <h2>What this means for you as a developer</h2>
+                    <p>
+                        If your team migrates from Blazor to React, or runs a polyglot frontend
+                        (perhaps a Blazor admin panel and a React consumer app), you carry the same
+                        design language across the entire product. Your design tokens export once.
+                        Your Figma files describe components that exist in every framework. Your
+                        end users see a consistent UI regardless of what's running under the hood.
+                    </p>
+                    <p>
+                        We believe this is the future of design systems — not framework-specific
+                        libraries, but framework-agnostic design languages with best-in-class
+                        implementations for every target. Prism UI is our contribution to that future.
+                    </p>
+                    break;
+
+                default:
+                    <p class="text-on-surface-variant">
+                        Post content is coming soon.
+                    </p>
+                    break;
+            }
+        </div>
+
+        @* Back to blog link *@
+        <div data-animate="fade-up" class="mt-16 border-t border-outline/10 pt-8">
+            <a href="/blog"
+               class="inline-flex items-center gap-2 rounded-xl border border-outline px-6 py-3 font-semibold text-on-surface transition-all duration-200 hover:bg-on-surface/5 no-underline">
+                <span class="material-symbols-outlined icon-20">arrow_back</span>
+                Back to Blog
+            </a>
+        </div>
+    </article>
+}
+
+<style>
+    .prose-article {
+        color: var(--md-sys-color-on-surface);
+        line-height: 1.8;
+        font-size: 1.0625rem;
+    }
+    .prose-article p {
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+    .prose-article h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--md-sys-color-on-surface);
+    }
+    .prose-article code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.875em;
+        background: color-mix(in srgb, var(--md-sys-color-surface-variant) 50%, transparent);
+        border-radius: 0.25rem;
+        padding: 0.125rem 0.375rem;
+        color: var(--md-sys-color-primary);
+    }
+</style>
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    private BlogEntry? _post;
+    private IJSObjectReference? _scrollModule;
+
+    protected override void OnParametersSet()
+    {
+        BlogRegistry.Posts.TryGetValue(Slug, out _post);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                _scrollModule = await JSRuntime.InvokeAsync<IJSObjectReference>(
+                    "import", "./js/scroll-animations.js");
+                await _scrollModule.InvokeVoidAsync("initScrollAnimations");
+            }
+            catch
+            {
+                // Scroll animations are progressive enhancement — not critical
+            }
+        }
+    }
+}

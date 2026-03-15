@@ -1,0 +1,301 @@
+@page "/about"
+@layout MarketingLayout
+@inject IJSRuntime JSRuntime
+
+<PageTitle>About — Prism UI</PageTitle>
+
+@* ═══════════════════════════════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <div class="h-[500px] w-[700px] rounded-full bg-primary/8 blur-[120px]"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 md:py-28 lg:px-8">
+        <div data-animate="fade-up" class="mb-6 flex justify-center">
+            <span class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+                <span class="material-symbols-outlined icon-16">info</span>
+                Our story
+            </span>
+        </div>
+
+        <h1 data-animate="fade-up" data-animate-delay="100"
+            class="text-5xl font-extrabold tracking-tight leading-tight text-on-surface md:text-6xl">
+            About
+            <span class="bg-gradient-to-r from-primary via-tertiary to-secondary bg-clip-text text-transparent">
+                Prism UI
+            </span>
+        </h1>
+
+        <p data-animate="fade-up" data-animate-delay="200"
+           class="mx-auto mt-6 max-w-2xl text-xl leading-relaxed text-on-surface-variant">
+            We believe great design should be accessible to every developer — not just teams with
+            dedicated designers and six-figure tooling budgets. Prism UI is our answer to that belief.
+        </p>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   STORY SECTION
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div data-animate="fade-up">
+            <p class="text-xs font-semibold uppercase tracking-widest text-primary">Our origin</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+                How it started
+            </h2>
+            <div class="mt-6 space-y-4 text-on-surface-variant leading-relaxed">
+                <p>
+                    Prism UI started from a simple frustration: every time a new Blazor project began,
+                    the same tedious setup followed — configuring a color system, writing button variants,
+                    fighting with dark mode, trying to make everything feel cohesive. Hours lost before
+                    a single line of real product code was written.
+                </p>
+                <p>
+                    When Google introduced Material You with Android 12, it changed the way we thought
+                    about theming. A single seed color, a mathematically rigorous color science algorithm,
+                    and a set of semantic tokens — that's all it takes to produce a complete, accessible
+                    palette. We wanted to bring that to the web.
+                </p>
+                <p>
+                    So we built it. What started as an internal utility grew into a fully-featured
+                    design system. Today, Prism UI is open source and available to every developer
+                    who wants to build something beautiful without reinventing the wheel.
+                </p>
+            </div>
+        </div>
+
+        <div data-animate="fade-up" data-animate-delay="100">
+            <div class="rounded-3xl border border-outline/10 bg-surface-container p-10 text-center shadow-xl">
+                <div class="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-primary to-tertiary shadow-lg">
+                    <span class="material-symbols-outlined text-on-primary" style="font-size: 48px;">auto_awesome</span>
+                </div>
+                <blockquote class="text-lg font-medium italic leading-relaxed text-on-surface">
+                    "One seed color. Infinite possibilities."
+                </blockquote>
+                <p class="mt-3 text-sm text-on-surface-variant">— The Prism UI tagline</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   MISSION SECTION
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="border-y border-outline/10 bg-surface-container-low/50">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <div data-animate="fade-up" class="text-center mb-12">
+            <p class="text-xs font-semibold uppercase tracking-widest text-primary">What drives us</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+                Our mission
+            </h2>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+            <div data-animate="fade-up" data-animate-delay="0"
+                 class="rounded-2xl border border-outline/10 bg-surface p-8 text-center">
+                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10">
+                    <span class="material-symbols-outlined icon-32 text-primary">diversity_3</span>
+                </div>
+                <h3 class="text-lg font-bold text-on-surface">For every developer</h3>
+                <p class="mt-3 text-sm leading-relaxed text-on-surface-variant">
+                    Whether you're a solo developer or part of a large enterprise team, Prism UI
+                    should feel like it was built for you. No complexity tax, no boilerplate overhead.
+                </p>
+            </div>
+
+            <div data-animate="fade-up" data-animate-delay="100"
+                 class="rounded-2xl border border-outline/10 bg-surface p-8 text-center">
+                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-secondary/10">
+                    <span class="material-symbols-outlined icon-32 text-secondary">public</span>
+                </div>
+                <h3 class="text-lg font-bold text-on-surface">Cross-framework future</h3>
+                <p class="mt-3 text-sm leading-relaxed text-on-surface-variant">
+                    The web is multi-framework. We're building one design system that speaks
+                    fluently in Blazor, React, and Vue — so your design language survives
+                    technology choices.
+                </p>
+            </div>
+
+            <div data-animate="fade-up" data-animate-delay="200"
+                 class="rounded-2xl border border-outline/10 bg-surface p-8 text-center">
+                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-tertiary/10">
+                    <span class="material-symbols-outlined icon-32 text-tertiary">favorite</span>
+                </div>
+                <h3 class="text-lg font-bold text-on-surface">Open source first</h3>
+                <p class="mt-3 text-sm leading-relaxed text-on-surface-variant">
+                    Great tooling should be freely available. Prism UI is MIT licensed and will
+                    remain free forever. We build in the open, and the community shapes the roadmap.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   TEAM SECTION
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
+    <div data-animate="fade-up" class="text-center mb-12">
+        <p class="text-xs font-semibold uppercase tracking-widest text-primary">The people behind it</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+            Our team
+        </h2>
+        <p class="mx-auto mt-3 max-w-lg text-on-surface-variant">
+            Prism UI is built by passionate developers who care deeply about design quality
+            and developer experience.
+        </p>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        @* Andy *@
+        <div data-animate="fade-up" data-animate-delay="0"
+             class="rounded-2xl border border-outline/10 bg-surface p-6 text-center transition-all duration-300 hover:border-primary/30 hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary to-tertiary text-2xl font-bold text-on-primary shadow-md">
+                AC
+            </div>
+            <h3 class="font-bold text-on-surface">Andy-Aristide Cotruta</h3>
+            <p class="mt-1 text-sm text-primary font-medium">Creator &amp; Lead Developer</p>
+            <p class="mt-3 text-xs leading-relaxed text-on-surface-variant">
+                Passionate about beautiful UIs and open source. Building the design system
+                he always wished existed.
+            </p>
+            <div class="mt-4 flex justify-center">
+                <a href="https://github.com/AristideMusic"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 rounded-full border border-outline/20 px-3 py-1.5 text-xs text-on-surface-variant transition-colors hover:border-primary/30 hover:text-on-surface no-underline">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                    </svg>
+                    GitHub
+                </a>
+            </div>
+        </div>
+
+        @* Placeholder 1 *@
+        <div data-animate="fade-up" data-animate-delay="100"
+             class="rounded-2xl border border-dashed border-outline/20 bg-surface p-6 text-center">
+            <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full border-2 border-dashed border-outline/20 bg-surface-container text-on-surface-variant/40">
+                <span class="material-symbols-outlined icon-32">person_add</span>
+            </div>
+            <h3 class="font-bold text-on-surface-variant/60">Future Contributor</h3>
+            <p class="mt-1 text-sm text-on-surface-variant/40 font-medium">Coming soon</p>
+            <p class="mt-3 text-xs leading-relaxed text-on-surface-variant/40">
+                Want to help shape Prism UI? We'd love to have you on the team.
+            </p>
+            <div class="mt-4 flex justify-center">
+                <a href="https://github.com/AristideMusic/prism-ui"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-outline/20 px-3 py-1.5 text-xs text-on-surface-variant/40 no-underline">
+                    Contribute
+                </a>
+            </div>
+        </div>
+
+        @* Placeholder 2 *@
+        <div data-animate="fade-up" data-animate-delay="200"
+             class="rounded-2xl border border-dashed border-outline/20 bg-surface p-6 text-center">
+            <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full border-2 border-dashed border-outline/20 bg-surface-container text-on-surface-variant/40">
+                <span class="material-symbols-outlined icon-32">person_add</span>
+            </div>
+            <h3 class="font-bold text-on-surface-variant/60">Future Contributor</h3>
+            <p class="mt-1 text-sm text-on-surface-variant/40 font-medium">Coming soon</p>
+            <p class="mt-3 text-xs leading-relaxed text-on-surface-variant/40">
+                Designers, engineers, and writers — all welcome.
+            </p>
+            <div class="mt-4 flex justify-center">
+                <a href="https://github.com/AristideMusic/prism-ui"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-outline/20 px-3 py-1.5 text-xs text-on-surface-variant/40 no-underline">
+                    Contribute
+                </a>
+            </div>
+        </div>
+
+        @* Placeholder 3 *@
+        <div data-animate="fade-up" data-animate-delay="300"
+             class="rounded-2xl border border-dashed border-outline/20 bg-surface p-6 text-center">
+            <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full border-2 border-dashed border-outline/20 bg-surface-container text-on-surface-variant/40">
+                <span class="material-symbols-outlined icon-32">person_add</span>
+            </div>
+            <h3 class="font-bold text-on-surface-variant/60">Future Contributor</h3>
+            <p class="mt-1 text-sm text-on-surface-variant/40 font-medium">Coming soon</p>
+            <p class="mt-3 text-xs leading-relaxed text-on-surface-variant/40">
+                Every great project grows with its community.
+            </p>
+            <div class="mt-4 flex justify-center">
+                <a href="https://github.com/AristideMusic/prism-ui"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-outline/20 px-3 py-1.5 text-xs text-on-surface-variant/40 no-underline">
+                    Contribute
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   OPEN SOURCE CTA
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="relative overflow-hidden border-t border-outline/10">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <div class="h-[400px] w-[600px] rounded-full bg-primary/8 blur-[100px]"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 md:py-32 lg:px-8"
+         data-animate="fade-up">
+        <div class="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-3xl bg-primary/10">
+            <span class="material-symbols-outlined icon-40 text-primary">group</span>
+        </div>
+        <h2 class="text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+            Join our community
+        </h2>
+        <p class="mx-auto mt-4 max-w-lg text-on-surface-variant">
+            Prism UI is built in the open. File issues, suggest features, submit pull requests,
+            or just follow along — every contribution makes the project better.
+        </p>
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a href="https://github.com/AristideMusic/prism-ui"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3.5 font-semibold text-on-primary shadow-lg transition-all duration-200 hover:shadow-xl hover:brightness-110 no-underline">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                </svg>
+                Star on GitHub
+            </a>
+            <a href="/docs/installation"
+               class="inline-flex items-center gap-2 rounded-xl border border-outline px-8 py-3.5 font-semibold text-on-surface transition-all duration-200 hover:bg-on-surface/5 no-underline">
+                Read the Docs
+                <span class="material-symbols-outlined icon-20">arrow_forward</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+@code {
+    private IJSObjectReference? _scrollModule;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                _scrollModule = await JSRuntime.InvokeAsync<IJSObjectReference>(
+                    "import", "./js/scroll-animations.js");
+                await _scrollModule.InvokeVoidAsync("initScrollAnimations");
+            }
+            catch
+            {
+                // Scroll animations are progressive enhancement — not critical
+            }
+        }
+    }
+}

@@ -1,0 +1,119 @@
+@page "/blog"
+@layout MarketingLayout
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Blog — Prism UI</PageTitle>
+
+@* ═══════════════════════════════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <div class="h-[400px] w-[600px] rounded-full bg-primary/8 blur-[100px]"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 md:py-28 lg:px-8">
+        <div data-animate="fade-up" class="mb-6 flex justify-center">
+            <span class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+                <span class="material-symbols-outlined icon-16">article</span>
+                Latest updates
+            </span>
+        </div>
+
+        <h1 data-animate="fade-up" data-animate-delay="100"
+            class="text-5xl font-extrabold tracking-tight leading-tight text-on-surface md:text-6xl">
+            The Prism UI
+            <span class="bg-gradient-to-r from-primary via-tertiary to-secondary bg-clip-text text-transparent">
+                Blog
+            </span>
+        </h1>
+
+        <p data-animate="fade-up" data-animate-delay="200"
+           class="mx-auto mt-6 max-w-xl text-lg text-on-surface-variant">
+            Announcements, deep dives into design decisions, engineering posts,
+            and everything happening at Prism UI.
+        </p>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   BLOG POSTS GRID
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:px-8">
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        @foreach (var (post, index) in BlogRegistry.GetAllOrdered().Select((p, i) => (p, i)))
+        {
+            <article data-animate="fade-up" data-animate-delay="@(index * 100)"
+                     class="group flex flex-col rounded-2xl border border-outline/10 bg-surface transition-all duration-300 hover:border-primary/30 hover:shadow-lg overflow-hidden">
+
+                @* Card header with gradient *@
+                <div class="h-40 bg-gradient-to-br from-primary/20 via-tertiary/15 to-secondary/10 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary/40" style="font-size: 64px;">article</span>
+                </div>
+
+                <div class="flex flex-1 flex-col p-6">
+                    @* Tags *@
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        @foreach (var tag in post.Tags)
+                        {
+                            <span class="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+                                @tag
+                            </span>
+                        }
+                    </div>
+
+                    @* Title *@
+                    <h2 class="text-lg font-bold leading-snug text-on-surface group-hover:text-primary transition-colors duration-200">
+                        <a href="/blog/@post.Slug" class="no-underline text-inherit hover:text-primary">
+                            @post.Title
+                        </a>
+                    </h2>
+
+                    @* Excerpt *@
+                    <p class="mt-3 flex-1 text-sm leading-relaxed text-on-surface-variant">
+                        @post.Excerpt
+                    </p>
+
+                    @* Footer: author + date + link *@
+                    <div class="mt-6 flex items-center justify-between border-t border-outline/10 pt-4">
+                        <div class="flex items-center gap-2">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                                @(post.Author.Length > 0 ? post.Author[0].ToString() : "A")
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-on-surface">@post.Author</p>
+                                <p class="text-xs text-on-surface-variant">@post.Date.ToString("MMM d, yyyy")</p>
+                            </div>
+                        </div>
+                        <a href="/blog/@post.Slug"
+                           class="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline no-underline">
+                            Read more
+                            <span class="material-symbols-outlined icon-16">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+@code {
+    private IJSObjectReference? _scrollModule;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                _scrollModule = await JSRuntime.InvokeAsync<IJSObjectReference>(
+                    "import", "./js/scroll-animations.js");
+                await _scrollModule.InvokeVoidAsync("initScrollAnimations");
+            }
+            catch
+            {
+                // Scroll animations are progressive enhancement — not critical
+            }
+        }
+    }
+}

@@ -1,0 +1,165 @@
+@page "/changelog"
+@layout MarketingLayout
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Changelog — Prism UI</PageTitle>
+
+@* ═══════════════════════════════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <div class="h-[400px] w-[600px] rounded-full bg-primary/8 blur-[100px]"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 md:py-28 lg:px-8">
+        <div data-animate="fade-up" class="mb-6 flex justify-center">
+            <span class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+                <span class="material-symbols-outlined icon-16">history</span>
+                Release history
+            </span>
+        </div>
+
+        <h1 data-animate="fade-up" data-animate-delay="100"
+            class="text-5xl font-extrabold tracking-tight leading-tight text-on-surface md:text-6xl">
+            What's
+            <span class="bg-gradient-to-r from-primary via-tertiary to-secondary bg-clip-text text-transparent">
+                new
+            </span>
+        </h1>
+
+        <p data-animate="fade-up" data-animate-delay="200"
+           class="mx-auto mt-6 max-w-xl text-lg text-on-surface-variant">
+            A complete record of every release, improvement, and fix. Newest changes first.
+        </p>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   TIMELINE
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="mx-auto max-w-3xl px-4 pb-24 sm:px-6 lg:px-8">
+    <div class="relative">
+        @* Vertical timeline line *@
+        <div class="absolute left-6 top-0 bottom-0 w-px bg-outline/20" aria-hidden="true"></div>
+
+        <div class="space-y-12">
+            @foreach (var (entry, index) in ChangelogData.Entries.Select((e, i) => (e, i)))
+            {
+                <div data-animate="fade-up" data-animate-delay="@(index * 100)" class="relative flex gap-8">
+
+                    @* Timeline dot *@
+                    <div class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-surface shadow-md">
+                        <span class="material-symbols-outlined icon-18 text-primary">new_releases</span>
+                    </div>
+
+                    @* Entry content *@
+                    <div class="flex-1 pb-2 pt-1">
+                        @* Version badge + date *@
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="rounded-full bg-primary px-4 py-1.5 text-sm font-bold text-on-primary shadow-sm">
+                                v@(entry.Version)
+                            </span>
+                            <span class="text-sm text-on-surface-variant">
+                                @entry.Date.ToString("MMMM d, yyyy")
+                            </span>
+                            @if (index == 0)
+                            {
+                                <span class="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                                    Latest
+                                </span>
+                            }
+                        </div>
+
+                        @* Changes card *@
+                        <div class="rounded-2xl border border-outline/10 bg-surface p-6 shadow-sm">
+                            <ul class="space-y-3">
+                                @foreach (var change in entry.Changes)
+                                {
+                                    <li class="flex items-start gap-3">
+                                        <span class="material-symbols-outlined icon-16 mt-0.5 shrink-0 text-primary">check_circle</span>
+                                        <span class="text-sm leading-relaxed text-on-surface-variant">@change</span>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @* Future indicator *@
+            <div data-animate="fade-up" class="relative flex gap-8">
+                <div class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-outline/30 bg-surface">
+                    <span class="material-symbols-outlined icon-18 text-on-surface-variant/40">more_horiz</span>
+                </div>
+                <div class="flex-1 pt-3">
+                    <p class="text-sm text-on-surface-variant">
+                        More releases coming soon.
+                        <a href="https://github.com/AristideMusic/prism-ui"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-primary hover:underline">
+                            Follow on GitHub
+                        </a>
+                        to stay updated.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   CTA
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="relative overflow-hidden border-t border-outline/10">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <div class="h-[300px] w-[500px] rounded-full bg-primary/6 blur-[80px]"></div>
+    </div>
+    <div class="relative mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 lg:px-8"
+         data-animate="fade-up">
+        <h2 class="text-2xl font-extrabold tracking-tight text-on-surface">
+            Stay in the loop
+        </h2>
+        <p class="mx-auto mt-3 max-w-md text-on-surface-variant">
+            Watch the repository on GitHub to get notified of every release.
+        </p>
+        <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a href="https://github.com/AristideMusic/prism-ui"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 rounded-xl border border-outline px-6 py-3 font-semibold text-on-surface transition-all duration-200 hover:bg-on-surface/5 no-underline">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                </svg>
+                Watch on GitHub
+            </a>
+            <a href="/blog"
+               class="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-on-primary shadow-lg transition-all duration-200 hover:shadow-xl hover:brightness-110 no-underline">
+                Read the Blog
+                <span class="material-symbols-outlined icon-20">arrow_forward</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+@code {
+    private IJSObjectReference? _scrollModule;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                _scrollModule = await JSRuntime.InvokeAsync<IJSObjectReference>(
+                    "import", "./js/scroll-animations.js");
+                await _scrollModule.InvokeVoidAsync("initScrollAnimations");
+            }
+            catch
+            {
+                // Scroll animations are progressive enhancement — not critical
+            }
+        }
+    }
+}

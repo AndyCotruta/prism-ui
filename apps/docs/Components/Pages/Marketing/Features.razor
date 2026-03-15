@@ -1,0 +1,384 @@
+@page "/features"
+@layout MarketingLayout
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Features — Prism UI</PageTitle>
+
+@* ═══════════════════════════════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <div class="h-[500px] w-[700px] rounded-full bg-primary/8 blur-[120px]"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 md:py-28 lg:px-8">
+        <div data-animate="fade-up" class="mb-6 flex justify-center">
+            <span class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+                <span class="material-symbols-outlined icon-16">auto_awesome</span>
+                Everything you need
+            </span>
+        </div>
+
+        <h1 data-animate="fade-up" data-animate-delay="100"
+            class="text-5xl font-extrabold tracking-tight leading-tight text-on-surface md:text-6xl">
+            Built for the way
+            <br />
+            <span class="bg-gradient-to-r from-primary via-tertiary to-secondary bg-clip-text text-transparent">
+                developers work
+            </span>
+        </h1>
+
+        <p data-animate="fade-up" data-animate-delay="200"
+           class="mx-auto mt-6 max-w-xl text-lg text-on-surface-variant">
+            Prism UI is designed from the ground up to be a joy to use — from your first component
+            to a full production application.
+        </p>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   FEATURES — alternating left/right layout
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:px-8">
+    <div class="space-y-24">
+
+        @* Feature 1: Dynamic Theming (icon left, text right) *@
+        <div data-animate="fade-up" class="flex flex-col items-center gap-12 lg:flex-row">
+            <div class="flex w-full shrink-0 items-center justify-center lg:w-80">
+                <div class="flex h-48 w-48 items-center justify-center rounded-3xl border border-outline/10 bg-primary/10 shadow-xl">
+                    <span class="material-symbols-outlined text-primary" style="font-size: 80px;">palette</span>
+                </div>
+            </div>
+            <div class="flex-1">
+                <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-primary">
+                    01
+                </div>
+                <h2 class="text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+                    Dynamic Theming
+                </h2>
+                <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
+                    One seed color generates your entire palette via Material You's HCT color science.
+                    Primary, secondary, tertiary, all surface variants, and every container tone — calculated
+                    automatically with perfect contrast ratios.
+                </p>
+                <div class="mt-6 rounded-xl border border-outline/20 bg-[#0d1117]">
+                    <pre class="overflow-x-auto p-5 text-sm leading-relaxed"><code><span class="text-red-400">&lt;PrismThemeProvider</span> <span class="text-sky-300">PrimaryColor</span>=<span class="text-green-400">"#6750a4"</span><span class="text-red-400">&gt;</span>
+    <span class="text-gray-400">@* Your entire app is themed *@</span>
+    <span class="text-red-400">&lt;PrismButton</span> <span class="text-sky-300">Text</span>=<span class="text-green-400">"Hello, Prism"</span> <span class="text-red-400">/&gt;</span>
+<span class="text-red-400">&lt;/PrismThemeProvider&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+
+        @* Feature 2: Cross-Framework (text left, icon right) *@
+        <div data-animate="fade-up" class="flex flex-col items-center gap-12 lg:flex-row-reverse">
+            <div class="flex w-full shrink-0 items-center justify-center lg:w-80">
+                <div class="flex h-48 w-48 items-center justify-center rounded-3xl border border-outline/10 bg-secondary/10 shadow-xl">
+                    <span class="material-symbols-outlined text-secondary" style="font-size: 80px;">devices</span>
+                </div>
+            </div>
+            <div class="flex-1">
+                <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-secondary/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-secondary">
+                    02
+                </div>
+                <h2 class="text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+                    Cross-Framework
+                </h2>
+                <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
+                    Works with Blazor today, with React and Vue coming soon. The same design tokens,
+                    the same component API, the same visual language — no matter which framework your
+                    team prefers.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-outline/20 bg-surface px-4 py-2 text-sm font-medium text-on-surface">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.834 8.101a13.912 13.912 0 01-13.643 11.72 10.105 10.105 0 01-1.994-.12 6.111 6.111 0 01-5.082-5.761 5.934 5.934 0 011.752-4.564 5.015 5.015 0 01-.64-2.865A5.108 5.108 0 019.196.493a8.042 8.042 0 014.44 2.9 12.258 12.258 0 013.849-.434 7.326 7.326 0 016.349 5.142zM11.239 16.9a3.926 3.926 0 002.758-1.094 3.076 3.076 0 00.932-2.377c0-1.252-.664-2.482-2.351-2.482-1.644 0-3.329 1.32-3.744 3.016a3.123 3.123 0 00.405 2.937z"/>
+                        </svg>
+                        Blazor — Available now
+                    </span>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-outline/20 bg-surface px-4 py-2 text-sm font-medium text-on-surface-variant">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14.23 12.004a2.236 2.236 0 01-2.235 2.236 2.236 2.236 0 01-2.236-2.236 2.236 2.236 0 012.235-2.236 2.236 2.236 0 012.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.31 0-.592.058-.837.166C4.963 2.137 4.5 3.411 4.5 5.304c0 1.736.633 3.865 1.713 5.928C4.861 12.93 4.5 14.511 4.5 15.804c0 1.894.463 3.168 1.766 3.804.245.108.527.166.837.166 1.345 0 3.107-.96 4.888-2.622 1.78 1.653 3.541 2.602 4.887 2.602.31 0 .592-.058.837-.166 1.303-.636 1.766-1.91 1.766-3.804 0-1.293-.361-2.874-1.013-4.572 1.08-2.063 1.713-4.192 1.713-5.928 0-1.893-.463-3.167-1.766-3.804a1.887 1.887 0 00-.837-.166zM12 15.21c-1.785 0-3.42-.755-4.472-1.868a10.658 10.658 0 01-.758-1.195c.365-.727.8-1.487 1.31-2.252a22.45 22.45 0 011.72-2.23c.556-.61 1.12-1.152 1.672-1.61.11-.093.22-.183.328-.27.11.087.22.177.328.27.552.458 1.116 1 1.672 1.61a22.45 22.45 0 011.72 2.23c.51.765.945 1.525 1.31 2.252a10.658 10.658 0 01-.758 1.195C14.42 14.455 12.785 15.21 12 15.21z"/>
+                        </svg>
+                        React
+                        <span class="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold text-primary">SOON</span>
+                    </span>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-outline/20 bg-surface px-4 py-2 text-sm font-medium text-on-surface-variant">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 1.61h-9.94L12 5.16 9.94 1.61H0l12 20.78L24 1.61zM12 14.08L5.16 2.23h4.43L12 6.41l2.41-4.18h4.43L12 14.08z"/>
+                        </svg>
+                        Vue
+                        <span class="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold text-primary">SOON</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        @* Feature 3: Tailwind Native (icon left, text right) *@
+        <div data-animate="fade-up" class="flex flex-col items-center gap-12 lg:flex-row">
+            <div class="flex w-full shrink-0 items-center justify-center lg:w-80">
+                <div class="flex h-48 w-48 items-center justify-center rounded-3xl border border-outline/10 bg-tertiary/10 shadow-xl">
+                    <span class="material-symbols-outlined text-tertiary" style="font-size: 80px;">code</span>
+                </div>
+            </div>
+            <div class="flex-1">
+                <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-tertiary/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-tertiary">
+                    03
+                </div>
+                <h2 class="text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+                    Tailwind Native
+                </h2>
+                <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
+                    Built on Tailwind CSS v4 with zero-config utility classes. Material You design tokens
+                    map directly to Tailwind utilities — use <code class="rounded bg-surface-variant/50 px-1.5 py-0.5 font-mono text-sm">bg-primary</code>,
+                    <code class="rounded bg-surface-variant/50 px-1.5 py-0.5 font-mono text-sm">text-on-surface</code>, and
+                    <code class="rounded bg-surface-variant/50 px-1.5 py-0.5 font-mono text-sm">border-outline</code> just like any other color.
+                </p>
+                <ul class="mt-6 space-y-2">
+                    <li class="flex items-center gap-3 text-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined icon-18 text-primary">check_circle</span>
+                        No custom CSS variables to manage
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined icon-18 text-primary">check_circle</span>
+                        Works with Tailwind's full utility ecosystem
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined icon-18 text-primary">check_circle</span>
+                        Automatic dark mode with theme tokens
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        @* Feature 4: Accessible by Default (text left, icon right) *@
+        <div data-animate="fade-up" class="flex flex-col items-center gap-12 lg:flex-row-reverse">
+            <div class="flex w-full shrink-0 items-center justify-center lg:w-80">
+                <div class="flex h-48 w-48 items-center justify-center rounded-3xl border border-outline/10 bg-primary/10 shadow-xl">
+                    <span class="material-symbols-outlined text-primary" style="font-size: 80px;">accessibility_new</span>
+                </div>
+            </div>
+            <div class="flex-1">
+                <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-primary">
+                    04
+                </div>
+                <h2 class="text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+                    Accessible by Default
+                </h2>
+                <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
+                    WCAG 2.1 AA compliant with proper ARIA attributes baked in. Every component is built
+                    with keyboard navigation, screen reader support, and focus management — so you don't
+                    have to think about it.
+                </p>
+                <div class="mt-6 grid grid-cols-2 gap-3">
+                    <div class="rounded-xl border border-outline/10 bg-surface p-4">
+                        <p class="text-xs font-semibold uppercase tracking-widest text-primary">WCAG 2.1 AA</p>
+                        <p class="mt-1 text-sm text-on-surface-variant">Contrast compliant</p>
+                    </div>
+                    <div class="rounded-xl border border-outline/10 bg-surface p-4">
+                        <p class="text-xs font-semibold uppercase tracking-widest text-secondary">ARIA</p>
+                        <p class="mt-1 text-sm text-on-surface-variant">Full attribute support</p>
+                    </div>
+                    <div class="rounded-xl border border-outline/10 bg-surface p-4">
+                        <p class="text-xs font-semibold uppercase tracking-widest text-tertiary">Keyboard</p>
+                        <p class="mt-1 text-sm text-on-surface-variant">Full navigation</p>
+                    </div>
+                    <div class="rounded-xl border border-outline/10 bg-surface p-4">
+                        <p class="text-xs font-semibold uppercase tracking-widest text-primary">Focus</p>
+                        <p class="mt-1 text-sm text-on-surface-variant">Managed states</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* Feature 5: Type-Safe (icon left, text right) *@
+        <div data-animate="fade-up" class="flex flex-col items-center gap-12 lg:flex-row">
+            <div class="flex w-full shrink-0 items-center justify-center lg:w-80">
+                <div class="flex h-48 w-48 items-center justify-center rounded-3xl border border-outline/10 bg-secondary/10 shadow-xl">
+                    <span class="material-symbols-outlined text-secondary" style="font-size: 80px;">verified</span>
+                </div>
+            </div>
+            <div class="flex-1">
+                <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-secondary/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-secondary">
+                    05
+                </div>
+                <h2 class="text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+                    Type-Safe
+                </h2>
+                <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
+                    Strongly-typed parameters, enums, and compile-time checking mean you catch
+                    mistakes before your app runs. No magic strings. No runtime surprises.
+                </p>
+                <div class="mt-6 rounded-xl border border-outline/20 bg-[#0d1117]">
+                    <pre class="overflow-x-auto p-5 text-sm leading-relaxed"><code><span class="text-gray-500">// Compile-time safe</span>
+<span class="text-red-400">&lt;PrismButton</span>
+    <span class="text-sky-300">Variant</span>=<span class="text-green-400">"ButtonVariant.Filled"</span>
+    <span class="text-sky-300">Size</span>=<span class="text-green-400">"ButtonSize.Large"</span>
+    <span class="text-sky-300">Shape</span>=<span class="text-green-400">"ButtonShape.Rounded"</span> <span class="text-red-400">/&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+
+        @* Feature 6: Developer Experience (text left, icon right) *@
+        <div data-animate="fade-up" class="flex flex-col items-center gap-12 lg:flex-row-reverse">
+            <div class="flex w-full shrink-0 items-center justify-center lg:w-80">
+                <div class="flex h-48 w-48 items-center justify-center rounded-3xl border border-outline/10 bg-tertiary/10 shadow-xl">
+                    <span class="material-symbols-outlined text-tertiary" style="font-size: 80px;">terminal</span>
+                </div>
+            </div>
+            <div class="flex-1">
+                <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-tertiary/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-tertiary">
+                    06
+                </div>
+                <h2 class="text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+                    Developer Experience
+                </h2>
+                <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
+                    Intuitive API, comprehensive documentation, and full IntelliSense support.
+                    Every component has interactive examples, copy-paste code snippets, and a live
+                    props table so you never have to guess.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-outline/20 bg-surface px-4 py-2 text-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined icon-16 text-primary">bolt</span>
+                        IntelliSense
+                    </span>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-outline/20 bg-surface px-4 py-2 text-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined icon-16 text-primary">description</span>
+                        Full docs
+                    </span>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-outline/20 bg-surface px-4 py-2 text-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined icon-16 text-primary">science</span>
+                        Live playground
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        @* Feature 7: Material Design 3 (icon left, text right) *@
+        <div data-animate="fade-up" class="flex flex-col items-center gap-12 lg:flex-row">
+            <div class="flex w-full shrink-0 items-center justify-center lg:w-80">
+                <div class="flex h-48 w-48 items-center justify-center rounded-3xl border border-outline/10 bg-primary/10 shadow-xl">
+                    <span class="material-symbols-outlined text-primary" style="font-size: 80px;">design_services</span>
+                </div>
+            </div>
+            <div class="flex-1">
+                <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-primary">
+                    07
+                </div>
+                <h2 class="text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+                    Material Design 3
+                </h2>
+                <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
+                    Google's latest design language with adaptive color and shape. Material Design 3
+                    is built around personalization — every UI naturally adapts to the user's preferred
+                    color, making your app feel uniquely theirs.
+                </p>
+                <ul class="mt-6 space-y-2">
+                    <li class="flex items-center gap-3 text-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined icon-18 text-primary">check_circle</span>
+                        Dynamic color via HCT color space
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined icon-18 text-primary">check_circle</span>
+                        Expressive typography scale
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined icon-18 text-primary">check_circle</span>
+                        Shape and motion systems
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        @* Feature 8: Open Source (text left, icon right) *@
+        <div data-animate="fade-up" class="flex flex-col items-center gap-12 lg:flex-row-reverse">
+            <div class="flex w-full shrink-0 items-center justify-center lg:w-80">
+                <div class="flex h-48 w-48 items-center justify-center rounded-3xl border border-outline/10 bg-secondary/10 shadow-xl">
+                    <span class="material-symbols-outlined text-secondary" style="font-size: 80px;">favorite</span>
+                </div>
+            </div>
+            <div class="flex-1">
+                <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-secondary/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-secondary">
+                    08
+                </div>
+                <h2 class="text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+                    Open Source
+                </h2>
+                <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
+                    MIT licensed, community-driven, and free forever. Prism UI is built in the open —
+                    every design decision, every commit, every discussion happens on GitHub. We believe
+                    great tooling should be accessible to everyone.
+                </p>
+                <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                    <a href="https://github.com/AristideMusic/prism-ui"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 rounded-xl border border-outline px-6 py-3 font-semibold text-on-surface transition-all duration-200 hover:bg-on-surface/5 no-underline">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                        </svg>
+                        Star on GitHub
+                    </a>
+                    <a href="/docs/installation"
+                       class="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-on-primary shadow-lg transition-all duration-200 hover:shadow-xl hover:brightness-110 no-underline">
+                        Get Started Free
+                        <span class="material-symbols-outlined icon-20">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   FINAL CTA
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="relative overflow-hidden border-t border-outline/10">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <div class="h-[400px] w-[600px] rounded-full bg-primary/8 blur-[100px]"></div>
+    </div>
+    <div class="relative mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 md:py-32 lg:px-8"
+         data-animate="fade-up">
+        <h2 class="text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+            Ready to explore all features?
+        </h2>
+        <p class="mx-auto mt-4 max-w-lg text-on-surface-variant">
+            Get started with our comprehensive documentation and see every feature in action.
+        </p>
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a href="/docs/installation"
+               class="inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3.5 font-semibold text-on-primary shadow-lg transition-all duration-200 hover:shadow-xl hover:brightness-110 no-underline">
+                Read the Docs
+                <span class="material-symbols-outlined icon-20">arrow_forward</span>
+            </a>
+            <a href="/pricing"
+               class="inline-flex items-center gap-2 rounded-xl border border-outline px-8 py-3.5 font-semibold text-on-surface transition-all duration-200 hover:bg-on-surface/5 no-underline">
+                See Pricing
+            </a>
+        </div>
+    </div>
+</section>
+
+@code {
+    private IJSObjectReference? _scrollModule;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                _scrollModule = await JSRuntime.InvokeAsync<IJSObjectReference>(
+                    "import", "./js/scroll-animations.js");
+                await _scrollModule.InvokeVoidAsync("initScrollAnimations");
+            }
+            catch
+            {
+                // Scroll animations are progressive enhancement — not critical
+            }
+        }
+    }
+}

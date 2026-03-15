@@ -1,0 +1,351 @@
+@page "/pricing"
+@layout MarketingLayout
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Pricing — Prism UI</PageTitle>
+
+@* ═══════════════════════════════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <div class="h-[400px] w-[600px] rounded-full bg-primary/8 blur-[100px]"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 md:py-28 lg:px-8">
+        <div data-animate="fade-up" class="mb-6 flex justify-center">
+            <span class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+                <span class="material-symbols-outlined icon-16">volunteer_activism</span>
+                Simple, transparent pricing
+            </span>
+        </div>
+
+        <h1 data-animate="fade-up" data-animate-delay="100"
+            class="text-5xl font-extrabold tracking-tight leading-tight text-on-surface md:text-6xl">
+            Free to start,
+            <br />
+            <span class="bg-gradient-to-r from-primary via-tertiary to-secondary bg-clip-text text-transparent">
+                always open source
+            </span>
+        </h1>
+
+        <p data-animate="fade-up" data-animate-delay="200"
+           class="mx-auto mt-6 max-w-xl text-lg text-on-surface-variant">
+            Prism UI is MIT licensed and free forever for personal and commercial use.
+            Pro and Enterprise tiers will offer premium support and additional tooling.
+        </p>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   PRICING CARDS
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-3 lg:items-start">
+
+        @* Free Tier *@
+        <div data-animate="fade-up" data-animate-delay="0"
+             class="rounded-2xl border border-outline/10 bg-surface p-8 transition-all duration-300 hover:border-outline/30 hover:shadow-lg">
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-on-surface">Free</h2>
+                <div class="mt-4">
+                    <span class="text-5xl font-extrabold text-on-surface">$0</span>
+                </div>
+                <p class="mt-2 text-sm text-on-surface-variant">Free forever</p>
+            </div>
+
+            <a href="/docs/installation"
+               class="block w-full rounded-xl border border-outline py-3 text-center font-semibold text-on-surface transition-all duration-200 hover:bg-on-surface/5 no-underline">
+                Get Started
+            </a>
+
+            <ul class="mt-8 space-y-4">
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">All core components</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Unlimited projects</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Material You theming</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Community support (GitHub)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">MIT license — use anywhere</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Documentation site access</span>
+                </li>
+            </ul>
+        </div>
+
+        @* Pro Tier (highlighted) *@
+        <div data-animate="fade-up" data-animate-delay="100"
+             class="relative rounded-2xl border-2 border-primary bg-surface p-8 shadow-xl shadow-primary/10 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/15 lg:scale-105">
+
+            @* Popular badge *@
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-bold text-on-primary shadow-md">
+                    <span class="material-symbols-outlined icon-14">star</span>
+                    Most Popular
+                </span>
+            </div>
+
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-on-surface">Pro</h2>
+                <div class="mt-4 flex items-end gap-3">
+                    <span class="text-3xl font-extrabold text-on-surface">Coming soon</span>
+                </div>
+                <p class="mt-2 text-sm text-on-surface-variant">Early access available</p>
+            </div>
+
+            <button disabled
+                    class="block w-full cursor-not-allowed rounded-xl bg-primary/50 py-3 text-center font-semibold text-on-primary/70 no-underline">
+                Notify Me
+            </button>
+
+            <ul class="mt-8 space-y-4">
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Everything in Free</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Priority support (48h SLA)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Premium components library</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Early access to new releases</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Design tokens export (Figma)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Pro Slack community</span>
+                </li>
+            </ul>
+        </div>
+
+        @* Enterprise Tier *@
+        <div data-animate="fade-up" data-animate-delay="200"
+             class="rounded-2xl border border-outline/10 bg-surface p-8 transition-all duration-300 hover:border-outline/30 hover:shadow-lg">
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-on-surface">Enterprise</h2>
+                <div class="mt-4">
+                    <span class="text-3xl font-extrabold text-on-surface">Contact us</span>
+                </div>
+                <p class="mt-2 text-sm text-on-surface-variant">Custom pricing available</p>
+            </div>
+
+            <a href="mailto:hello@prism-ui.dev"
+               class="block w-full rounded-xl border border-primary py-3 text-center font-semibold text-primary transition-all duration-200 hover:bg-primary/5 no-underline">
+                Get in Touch
+            </a>
+
+            <ul class="mt-8 space-y-4">
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Everything in Pro</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Custom SLA agreement</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Dedicated support engineer</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Private Slack channel</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">Custom component development</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined icon-18 mt-0.5 text-primary">check_circle</span>
+                    <span class="text-sm text-on-surface-variant">On-boarding &amp; training</span>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   FEATURE COMPARISON TABLE
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <div data-animate="fade-up" class="text-center">
+        <h2 class="text-3xl font-extrabold tracking-tight text-on-surface">
+            Compare plans
+        </h2>
+        <p class="mt-3 text-on-surface-variant">
+            Everything you need to choose the right plan for your project.
+        </p>
+    </div>
+
+    <div data-animate="fade-up" data-animate-delay="100" class="mt-12 overflow-x-auto rounded-2xl border border-outline/10">
+        <table class="w-full text-sm">
+            <thead>
+                <tr class="border-b border-outline/10 bg-surface-container">
+                    <th class="px-6 py-4 text-left font-semibold text-on-surface">Feature</th>
+                    <th class="px-6 py-4 text-center font-semibold text-on-surface">Free</th>
+                    <th class="px-6 py-4 text-center font-semibold text-primary">Pro</th>
+                    <th class="px-6 py-4 text-center font-semibold text-on-surface">Enterprise</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-outline/10 bg-surface">
+                <tr>
+                    <td class="px-6 py-4 text-on-surface-variant">Core components</td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                </tr>
+                <tr>
+                    <td class="px-6 py-4 text-on-surface-variant">Material You theming</td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                </tr>
+                <tr>
+                    <td class="px-6 py-4 text-on-surface-variant">Unlimited projects</td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                </tr>
+                <tr>
+                    <td class="px-6 py-4 text-on-surface-variant">Community support</td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                </tr>
+                <tr>
+                    <td class="px-6 py-4 text-on-surface-variant">Priority support (48h SLA)</td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-on-surface-variant/30">remove</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                </tr>
+                <tr>
+                    <td class="px-6 py-4 text-on-surface-variant">Premium components</td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-on-surface-variant/30">remove</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                </tr>
+                <tr>
+                    <td class="px-6 py-4 text-on-surface-variant">Early access releases</td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-on-surface-variant/30">remove</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                </tr>
+                <tr>
+                    <td class="px-6 py-4 text-on-surface-variant">Design tokens export (Figma)</td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-on-surface-variant/30">remove</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                </tr>
+                <tr>
+                    <td class="px-6 py-4 text-on-surface-variant">Custom SLA</td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-on-surface-variant/30">remove</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-on-surface-variant/30">remove</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                </tr>
+                <tr>
+                    <td class="px-6 py-4 text-on-surface-variant">Dedicated support engineer</td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-on-surface-variant/30">remove</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-on-surface-variant/30">remove</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                </tr>
+                <tr>
+                    <td class="px-6 py-4 text-on-surface-variant">Private Slack channel</td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-on-surface-variant/30">remove</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-on-surface-variant/30">remove</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                </tr>
+                <tr>
+                    <td class="px-6 py-4 text-on-surface-variant">Custom component development</td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-on-surface-variant/30">remove</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-on-surface-variant/30">remove</span></td>
+                    <td class="px-6 py-4 text-center"><span class="material-symbols-outlined icon-18 text-primary">check</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   FAQ / TRUST SECTION
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="mx-auto max-w-3xl px-4 pb-24 sm:px-6 lg:px-8">
+    <div data-animate="fade-up" class="text-center">
+        <h2 class="text-2xl font-extrabold tracking-tight text-on-surface">
+            Frequently asked questions
+        </h2>
+    </div>
+    <div data-animate="fade-up" data-animate-delay="100" class="mt-10 space-y-6">
+        <div class="rounded-xl border border-outline/10 bg-surface p-6">
+            <h3 class="font-semibold text-on-surface">Is Prism UI really free?</h3>
+            <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                Yes. The core library is MIT licensed and completely free for personal and commercial projects,
+                forever. We will never charge for what is already free.
+            </p>
+        </div>
+        <div class="rounded-xl border border-outline/10 bg-surface p-6">
+            <h3 class="font-semibold text-on-surface">When will Pro be available?</h3>
+            <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                We are focused on building the best possible free experience first. Pro features are planned
+                for later in 2026. Follow our GitHub or blog for announcements.
+            </p>
+        </div>
+        <div class="rounded-xl border border-outline/10 bg-surface p-6">
+            <h3 class="font-semibold text-on-surface">Can I use Prism UI in a commercial project?</h3>
+            <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                Absolutely. The MIT license allows you to use, modify, and distribute Prism UI in any project,
+                including commercial ones, with no restrictions.
+            </p>
+        </div>
+        <div class="rounded-xl border border-outline/10 bg-surface p-6">
+            <h3 class="font-semibold text-on-surface">How do I get enterprise support?</h3>
+            <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                Reach out at <a href="mailto:hello@prism-ui.dev" class="text-primary hover:underline">hello@prism-ui.dev</a> and we'll set up a call
+                to discuss your team's needs and put together a custom package.
+            </p>
+        </div>
+    </div>
+</section>
+
+@code {
+    private IJSObjectReference? _scrollModule;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                _scrollModule = await JSRuntime.InvokeAsync<IJSObjectReference>(
+                    "import", "./js/scroll-animations.js");
+                await _scrollModule.InvokeVoidAsync("initScrollAnimations");
+            }
+            catch
+            {
+                // Scroll animations are progressive enhancement — not critical
+            }
+        }
+    }
+}
