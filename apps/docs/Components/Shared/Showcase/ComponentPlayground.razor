@@ -1,0 +1,36 @@
+@*
+    ComponentPlayground — interactive sandbox with live preview, controls, and code output.
+
+    Three-section layout:
+    1. Preview area with subtle dotted background (signals "sandbox")
+    2. Controls bar where the page provides toggle chips/selectors
+    3. Live-updating CodeBlock showing the current code string
+*@
+
+<div class="mb-10 overflow-hidden rounded-xl border border-outline/20">
+
+    @* Preview area — dotted background signals sandbox *@
+    <div class="flex min-h-[200px] items-center justify-center bg-surface p-8"
+         style="background-image: radial-gradient(circle, rgba(128,128,128,0.08) 1px, transparent 1px); background-size: 16px 16px;">
+        @Preview
+    </div>
+
+    @* Controls bar *@
+    @if (Controls != null)
+    {
+        <div class="border-t border-outline/20 bg-surface-variant/30 p-4">
+            <div class="flex flex-wrap items-start gap-6">
+                @Controls
+            </div>
+        </div>
+    }
+
+    @* Live code output *@
+    @if (!string.IsNullOrEmpty(Code))
+    {
+        <div class="border-t border-outline/20">
+            <CodeBlock Code="@Code" />
+        </div>
+    }
+
+</div>

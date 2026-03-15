@@ -1,0 +1,50 @@
+@*
+    ComponentExample — preview + collapsible code block for a single example.
+
+    Shows a rendered preview of child content with a toggle to reveal
+    the corresponding Razor source code.
+*@
+
+<section id="@SectionId" class="mb-10 scroll-mt-20">
+    @* Section heading *@
+    <h3 class="mb-2 text-lg font-semibold text-on-surface">@Title</h3>
+
+    @* Optional description *@
+    @if (!string.IsNullOrEmpty(Description))
+    {
+        <p class="mb-4 text-sm text-on-surface-variant">@Description</p>
+    }
+
+    @* Preview area *@
+    <div class="rounded-xl border border-outline/20 bg-surface">
+        <div class="flex flex-wrap items-center gap-4 p-6">
+            @ChildContent
+        </div>
+
+        @* Toggle button *@
+        <div class="border-t border-outline/20">
+            <button type="button"
+                    class="flex w-full items-center justify-center gap-1 px-4 py-2 text-xs font-medium text-on-surface-variant transition-colors duration-150 hover:bg-on-surface/5 cursor-pointer"
+                    @onclick="ToggleCode">
+                @if (_showCode)
+                {
+                    <span>Hide code</span>
+                    <span class="material-symbols-outlined icon-16">expand_less</span>
+                }
+                else
+                {
+                    <span>Show code</span>
+                    <span class="material-symbols-outlined icon-16">expand_more</span>
+                }
+            </button>
+        </div>
+
+        @* Collapsible code block *@
+        @if (_showCode)
+        {
+            <div class="border-t border-outline/20">
+                <CodeBlock Code="@Code" />
+            </div>
+        }
+    </div>
+</section>
