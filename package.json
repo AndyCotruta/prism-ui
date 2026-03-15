@@ -13,7 +13,8 @@
     "build:tokens": "echo 'Tokens build - coming soon'",
     "test": "dotnet test",
     "dev:blazor-server": "dotnet run --project apps/blazor-demo-server",
-    "dev:blazor-wasm": "dotnet run --project apps/blazor-demo-wasm"
+    "dev:blazor-wasm": "dotnet run --project apps/blazor-demo-wasm",
+    "dev:docs": "dotnet run --project apps/docs"
   },
   "keywords": [
     "design-system",

@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  /* Material Design color system - fallback values, will be overridden by JS */
+  --color-primary: #6750a4;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #eaddff;
+  --color-on-primary-container: #21005d;
+  --color-secondary: #625b71;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #e8def8;
+  --color-on-secondary-container: #1d192b;
+  --color-tertiary: #7d5260;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #ffd8e4;
+  --color-on-tertiary-container: #31111d;
+  --color-error: #b3261e;
+  --color-on-error: #ffffff;
+  --color-error-container: #f9dedc;
+  --color-on-error-container: #410e0b;
+  --color-background: #fffbfe;
+  --color-on-background: #1c1b1f;
+  --color-surface: #fffbfe;
+  --color-on-surface: #1c1b1f;
+  --color-surface-variant: #e7e0ec;
+  --color-on-surface-variant: #49454f;
+  --color-outline: #79747e;
+  --color-outline-variant: #cac4d0;
+  --color-inverse-surface: #313033;
+  --color-inverse-on-surface: #f4eff4;
+  --color-inverse-primary: #d0bcff;
+  --color-surface-dim: #ddd8dd;
+  --color-surface-bright: #fffbfe;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f7f2f7;
+  --color-surface-container: #f1ecf1;
+  --color-surface-container-high: #ece6f0;
+  --color-surface-container-highest: #e6e0e9;
+
+  /* Animation durations */
+  --animate-duration-fade-up: 0.6s;
+  --animate-duration-fade-in: 0.5s;
+  --animate-duration-slide: 0.6s;
+}
+
+/* ============================================================
+   Scroll animation keyframes and utility classes
+   ============================================================ */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Base state for animated elements (hidden before intersection) */
+[data-animate] {
+  opacity: 0;
+}
+
+/* Triggered classes */
+.animate-fade-up {
+  animation: fade-up var(--animate-duration-fade-up) ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in var(--animate-duration-fade-in) ease-out forwards;
+}
+
+.animate-slide-left {
+  animation: slide-left var(--animate-duration-slide) ease-out forwards;
+}
+
+.animate-slide-right {
+  animation: slide-right var(--animate-duration-slide) ease-out forwards;
+}
+
+/* ============================================================
+   Dark mode overrides
+   ============================================================ */
+
+[data-theme="dark"] {
+  --color-primary: #d0bcff;
+  --color-on-primary: #381e72;
+  --color-primary-container: #4f378b;
+  --color-on-primary-container: #eaddff;
+  --color-secondary: #ccc2dc;
+  --color-on-secondary: #332d41;
+  --color-secondary-container: #4a4458;
+  --color-on-secondary-container: #e8def8;
+  --color-tertiary: #efb8c8;
+  --color-on-tertiary: #492532;
+  --color-tertiary-container: #633b48;
+  --color-on-tertiary-container: #ffd8e4;
+  --color-error: #f2b8b5;
+  --color-on-error: #601410;
+  --color-error-container: #8c1d18;
+  --color-on-error-container: #f9dedc;
+  --color-background: #1c1b1f;
+  --color-on-background: #e6e1e5;
+  --color-surface: #1c1b1f;
+  --color-on-surface: #e6e1e5;
+  --color-surface-variant: #49454f;
+  --color-on-surface-variant: #cac4d0;
+  --color-outline: #938f99;
+  --color-outline-variant: #49454f;
+  --color-inverse-surface: #e6e1e5;
+  --color-inverse-on-surface: #313033;
+  --color-inverse-primary: #6750a4;
+  --color-surface-dim: #141218;
+  --color-surface-bright: #3b383e;
+  --color-surface-container-lowest: #0f0d13;
+  --color-surface-container-low: #1c1b1f;
+  --color-surface-container: #211f26;
+  --color-surface-container-high: #2b2930;
+  --color-surface-container-highest: #36343b;
+}
+
+/* ============================================================
+   Icon sizing (Material Symbols)
+   ============================================================ */
+
+span.icon-20 {
+  font-size: 20px;
+  font-variation-settings: "OPSZ" 20;
+}
+span.icon-24 {
+  font-size: 24px;
+  font-variation-settings: "OPSZ" 24;
+}
+span.icon-32 {
+  font-size: 32px;
+  font-variation-settings: "OPSZ" 32;
+}
+span.icon-40 {
+  font-size: 40px;
+  font-variation-settings: "OPSZ" 40;
+}
+span.icon-48 {
+  font-size: 48px;
+  font-variation-settings: "OPSZ" 48;
+}
