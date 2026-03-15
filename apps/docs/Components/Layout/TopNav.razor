@@ -1,0 +1,85 @@
+@* Sticky top navigation bar — SSR-compatible, no SignalR required *@
+<nav class="fixed top-0 left-0 right-0 z-50 border-b border-outline/20 bg-surface/80 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+
+            @* Logo *@
+            <a href="/" class="flex items-center gap-2 text-on-surface no-underline">
+                <div class="h-7 w-7 rounded-md bg-gradient-to-br from-primary to-tertiary"></div>
+                <span class="text-lg font-bold tracking-tight">Prism UI</span>
+            </a>
+
+            @* Desktop nav links *@
+            <div class="hidden items-center gap-1 md:flex">
+                <NavLink href="/features"
+                         class="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors duration-200 hover:bg-on-surface/8 hover:text-on-surface"
+                         ActiveClass="bg-primary/12 text-primary"
+                         Match="NavLinkMatch.Prefix">
+                    Features
+                </NavLink>
+                <NavLink href="/pricing"
+                         class="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors duration-200 hover:bg-on-surface/8 hover:text-on-surface"
+                         ActiveClass="bg-primary/12 text-primary"
+                         Match="NavLinkMatch.Prefix">
+                    Pricing
+                </NavLink>
+                <NavLink href="/docs"
+                         class="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors duration-200 hover:bg-on-surface/8 hover:text-on-surface"
+                         ActiveClass="bg-primary/12 text-primary"
+                         Match="NavLinkMatch.Prefix">
+                    Docs
+                </NavLink>
+                <NavLink href="/blog"
+                         class="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors duration-200 hover:bg-on-surface/8 hover:text-on-surface"
+                         ActiveClass="bg-primary/12 text-primary"
+                         Match="NavLinkMatch.Prefix">
+                    Blog
+                </NavLink>
+            </div>
+
+            @* Right side: theme toggle + CTA *@
+            <div class="flex items-center gap-2">
+                <ThemeToggle />
+
+                <a href="/docs/installation"
+                   class="hidden rounded-full bg-primary px-5 py-2 text-sm font-semibold text-on-primary shadow-sm transition-all duration-200 hover:shadow-md hover:brightness-110 sm:inline-flex">
+                    Get Started
+                </a>
+
+                @* Mobile menu button *@
+                <button
+                    type="button"
+                    aria-label="Toggle menu"
+                    class="flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-on-surface/10 transition-colors duration-200 md:hidden cursor-pointer"
+                    onclick="(function(btn){var menu=document.getElementById('mobile-nav-menu');if(menu.classList.contains('hidden')){menu.classList.remove('hidden');btn.querySelector('.icon-open').style.display='none';btn.querySelector('.icon-close').style.display='block';}else{menu.classList.add('hidden');btn.querySelector('.icon-open').style.display='block';btn.querySelector('.icon-close').style.display='none';}})(this)">
+                    <span class="material-symbols-outlined icon-24 icon-open">menu</span>
+                    <span class="material-symbols-outlined icon-24 icon-close" style="display:none;">close</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @* Mobile menu *@
+    <div id="mobile-nav-menu" class="hidden border-t border-outline/20 bg-surface/95 backdrop-blur-md md:hidden">
+        <div class="space-y-1 px-4 py-3">
+            <a href="/features" class="block rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface no-underline">
+                Features
+            </a>
+            <a href="/pricing" class="block rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface no-underline">
+                Pricing
+            </a>
+            <a href="/docs" class="block rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface no-underline">
+                Docs
+            </a>
+            <a href="/blog" class="block rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface no-underline">
+                Blog
+            </a>
+            <div class="pt-2">
+                <a href="/docs/installation"
+                   class="block rounded-full bg-primary px-5 py-2 text-center text-sm font-semibold text-on-primary shadow-sm transition-all duration-200 hover:shadow-md no-underline">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>

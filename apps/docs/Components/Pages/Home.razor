@@ -1,7 +1,51 @@
-﻿@page "/"
+@page "/"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Prism UI - Material You Design System</PageTitle>
 
-<h1>Hello, world!</h1>
+@* Temporary test content to verify MarketingLayout, TopNav, and Footer render correctly *@
+<section class="mx-auto max-w-4xl px-4 py-24 text-center sm:px-6 lg:px-8">
+    <h1 class="text-4xl font-bold tracking-tight text-on-surface sm:text-5xl lg:text-6xl">
+        Build with
+        <span class="text-primary">Material You</span>
+    </h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-on-surface-variant">
+        A cross-framework design system built with Material You principles and Tailwind CSS.
+        Beautiful, accessible, and themeable out of the box.
+    </p>
+    <div class="mt-10 flex items-center justify-center gap-4">
+        <a href="/docs/installation"
+           class="rounded-full bg-primary px-8 py-3 text-sm font-semibold text-on-primary shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110 no-underline">
+            Get Started
+        </a>
+        <a href="/docs/components"
+           class="rounded-full border border-outline px-8 py-3 text-sm font-semibold text-on-surface transition-all duration-200 hover:bg-on-surface/8 no-underline">
+            Components
+        </a>
+    </div>
+</section>
 
-Welcome to your new app.
+<section class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-6 sm:grid-cols-3">
+        <div class="rounded-2xl bg-surface-container p-6">
+            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/12">
+                <span class="material-symbols-outlined icon-24 text-primary">palette</span>
+            </div>
+            <h3 class="font-semibold text-on-surface">Dynamic Theming</h3>
+            <p class="mt-2 text-sm text-on-surface-variant">Full Material You color system generated from a single seed color.</p>
+        </div>
+        <div class="rounded-2xl bg-surface-container p-6">
+            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/12">
+                <span class="material-symbols-outlined icon-24 text-primary">code</span>
+            </div>
+            <h3 class="font-semibold text-on-surface">Cross-Framework</h3>
+            <p class="mt-2 text-sm text-on-surface-variant">Built for Blazor today, React and Vue coming soon.</p>
+        </div>
+        <div class="rounded-2xl bg-surface-container p-6">
+            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/12">
+                <span class="material-symbols-outlined icon-24 text-primary">accessibility_new</span>
+            </div>
+            <h3 class="font-semibold text-on-surface">Accessible</h3>
+            <p class="mt-2 text-sm text-on-surface-variant">WCAG 2.1 AA compliant with proper ARIA attributes and keyboard navigation.</p>
+        </div>
+    </div>
+</section>

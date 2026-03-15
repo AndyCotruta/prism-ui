@@ -1,0 +1,102 @@
+@* Site footer — responsive 4-column grid *@
+<footer class="border-t border-outline/20 bg-surface-variant">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+
+        @* Link columns *@
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+            @* Product *@
+            <div>
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-on-surface">Product</h3>
+                <ul class="mt-4 space-y-3">
+                    <li>
+                        <a href="/features" class="text-sm text-on-surface-variant transition-colors duration-200 hover:text-on-surface no-underline">
+                            Features
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/pricing" class="text-sm text-on-surface-variant transition-colors duration-200 hover:text-on-surface no-underline">
+                            Pricing
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/changelog" class="text-sm text-on-surface-variant transition-colors duration-200 hover:text-on-surface no-underline">
+                            Changelog
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            @* Documentation *@
+            <div>
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-on-surface">Documentation</h3>
+                <ul class="mt-4 space-y-3">
+                    <li>
+                        <a href="/docs/installation" class="text-sm text-on-surface-variant transition-colors duration-200 hover:text-on-surface no-underline">
+                            Getting Started
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/docs/components" class="text-sm text-on-surface-variant transition-colors duration-200 hover:text-on-surface no-underline">
+                            Components
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/docs/theming" class="text-sm text-on-surface-variant transition-colors duration-200 hover:text-on-surface no-underline">
+                            Theming
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            @* Community *@
+            <div>
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-on-surface">Community</h3>
+                <ul class="mt-4 space-y-3">
+                    <li>
+                        <a href="https://github.com/AristideMusic/prism-ui"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-sm text-on-surface-variant transition-colors duration-200 hover:text-on-surface no-underline">
+                            GitHub
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#"
+                           class="text-sm text-on-surface-variant transition-colors duration-200 hover:text-on-surface no-underline">
+                            Discord
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            @* Legal *@
+            <div>
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-on-surface">Legal</h3>
+                <ul class="mt-4 space-y-3">
+                    <li>
+                        <a href="/privacy" class="text-sm text-on-surface-variant transition-colors duration-200 hover:text-on-surface no-underline">
+                            Privacy Policy
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/terms" class="text-sm text-on-surface-variant transition-colors duration-200 hover:text-on-surface no-underline">
+                            Terms of Service
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        @* Bottom bar *@
+        <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-outline/20 pt-8 sm:flex-row">
+            <p class="text-sm text-on-surface-variant">
+                &copy; 2026 Prism UI. All rights reserved.
+            </p>
+            <div class="flex items-center gap-2 rounded-full bg-surface px-4 py-1.5 text-xs font-medium text-on-surface-variant">
+                <div class="h-4 w-4 rounded bg-gradient-to-br from-primary to-tertiary"></div>
+                Built with Prism UI
+            </div>
+        </div>
+    </div>
+</footer>

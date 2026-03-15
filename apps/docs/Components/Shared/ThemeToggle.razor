@@ -1,0 +1,37 @@
+@* Theme toggle button — SSR-compatible, uses inline JS (no Blazor @onclick) *@
+
+<button
+    type="button"
+    aria-label="Toggle theme"
+    class="relative flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-on-surface/10 transition-colors duration-200 cursor-pointer"
+    onclick="(function(btn){var d=document.documentElement;var current=d.getAttribute('data-theme')||'light';var next=current==='dark'?'light':'dark';d.setAttribute('data-theme',next);localStorage.setItem('prism-theme-mode',next);var sun=btn.querySelector('.theme-icon-sun');var moon=btn.querySelector('.theme-icon-moon');if(next==='dark'){sun.style.opacity='0';sun.style.transform='rotate(90deg) scale(0)';moon.style.opacity='1';moon.style.transform='rotate(0deg) scale(1)';}else{sun.style.opacity='1';sun.style.transform='rotate(0deg) scale(1)';moon.style.opacity='0';moon.style.transform='rotate(-90deg) scale(0)';}})(this)">
+    <span class="material-symbols-outlined icon-24 theme-icon-sun absolute transition-all duration-200"
+          style="opacity:1;transform:rotate(0deg) scale(1);">
+        light_mode
+    </span>
+    <span class="material-symbols-outlined icon-24 theme-icon-moon absolute transition-all duration-200"
+          style="opacity:0;transform:rotate(-90deg) scale(0);">
+        dark_mode
+    </span>
+</button>
+
+@* Initialize correct icon state based on current theme on page load *@
+<script>
+    (function() {
+        var theme = document.documentElement.getAttribute('data-theme') || 'light';
+        // Defer to ensure DOM is ready
+        requestAnimationFrame(function() {
+            var btns = document.querySelectorAll('[aria-label="Toggle theme"]');
+            btns.forEach(function(btn) {
+                var sun = btn.querySelector('.theme-icon-sun');
+                var moon = btn.querySelector('.theme-icon-moon');
+                if (theme === 'dark') {
+                    sun.style.opacity = '0';
+                    sun.style.transform = 'rotate(90deg) scale(0)';
+                    moon.style.opacity = '1';
+                    moon.style.transform = 'rotate(0deg) scale(1)';
+                }
+            });
+        });
+    })();
+</script>
