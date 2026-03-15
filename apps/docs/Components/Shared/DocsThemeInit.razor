@@ -1,0 +1,8 @@
+@*
+    Interactive island that initializes PrismThemeProvider for docs pages.
+    Applies Material You theme CSS variables to :root via JS interop.
+    Does not wrap content — theme vars are global on document.documentElement.
+*@
+@rendermode InteractiveServer
+
+<PrismThemeProvider PrimaryColor="@PrimaryColor" DarkMode="@DarkMode" />

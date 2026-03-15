@@ -1,0 +1,50 @@
+@* Left sidebar navigation for docs pages — collapsible category groups *@
+
+<aside class="@SidebarClasses">
+    <nav aria-label="Documentation navigation" class="py-4">
+
+        @foreach (var section in _sections)
+        {
+            <div class="mb-2">
+                @* Category header — collapsible *@
+                <button type="button"
+                        class="flex w-full items-center justify-between px-4 py-2 text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-150 cursor-pointer"
+                        @onclick="() => ToggleSection(section.Name)">
+                    <span>@(section.Name)</span>
+                    <span class="material-symbols-outlined icon-20 transition-transform duration-200 @(section.IsCollapsed ? "" : "rotate-180")">
+                        expand_more
+                    </span>
+                </button>
+
+                @* Nav items *@
+                @if (!section.IsCollapsed)
+                {
+                    <ul class="mt-1 space-y-0.5 px-2">
+                        @foreach (var item in section.Items)
+                        {
+                            <li>
+                                @if (item.IsComingSoon)
+                                {
+                                    <span class="flex items-center rounded-lg px-3 py-1.5 text-sm text-on-surface-variant/50 cursor-default select-none">
+                                        @item.Label
+                                        <span class="ml-auto text-[10px] font-medium uppercase tracking-wide opacity-60">soon</span>
+                                    </span>
+                                }
+                                else
+                                {
+                                    <NavLink href="@item.Href"
+                                             class="flex items-center rounded-lg px-3 py-1.5 text-sm text-on-surface-variant transition-colors duration-150 hover:bg-on-surface/8 hover:text-on-surface no-underline"
+                                             ActiveClass="border-l-2 border-primary bg-primary/8 text-primary font-medium"
+                                             Match="NavLinkMatch.All">
+                                        @item.Label
+                                    </NavLink>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        }
+
+    </nav>
+</aside>
