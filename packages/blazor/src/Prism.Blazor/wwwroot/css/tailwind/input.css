@@ -23,6 +23,8 @@
   --color-surface: #ffffff;
   --color-on-surface: #111827;
   --color-outline: #6b7280;
+  --color-surface-variant: #e7e0ec;
+  --color-on-surface-variant: #49454f;
 }
 
 span.icon-20 {

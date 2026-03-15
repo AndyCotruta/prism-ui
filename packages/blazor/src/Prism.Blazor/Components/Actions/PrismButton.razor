@@ -3,24 +3,20 @@
 
 @inherits PrismComponentBase
 
-@if (!string.IsNullOrEmpty(LeadingIcon))
-{
-    <link rel="stylesheet" href="@GetIconHref()" />
-}
-
 <button type="@HtmlType"
         class="@GetButtonClasses()"
         disabled="@Disabled"
+        aria-pressed="@(Type == ButtonType.Toggle ? _isPressed.ToString().ToLower() : null)"
         @onclick="HandleClick"
         @attributes="BuildAttributes()">
-    
+
     @if (!string.IsNullOrEmpty(LeadingIcon))
     {
-        <span class="@GetIconClasses() material-symbols-outlined">
+        <span class="@GetIconClasses() material-symbols-outlined" aria-hidden="true">
             @(LeadingIcon)
         </span>
     }
-    
+
     <span class="@GetTextClasses()">
         @if (ChildContent != null)
         {
@@ -34,18 +30,13 @@
 </button>
 
 @code {
-    private string GetIconHref(){
-        string generatedHref = $"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&icon_name={LeadingIcon}&display=block";
-        return generatedHref;
-    } 
-
     private string GetButtonClasses()
     {
         var baseClasses = "cursor-pointer inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50";
-        
-        return BuildCssClass(baseClasses, 
+
+        return BuildCssClass(baseClasses,
             GetVariantClasses(),
-            GetSizeClasses(), 
+            GetSizeClasses(),
             GetShapeClasses(),
             GetStateClasses());
     }
@@ -54,11 +45,11 @@
     {
         return Variant switch
         {
-            ButtonVariant.Filled => "bg-primary text-on-primary hover:bg-primary/90 shadow-sm hover:shadow-md",
-            ButtonVariant.Outlined => "border-2 border-outline bg-transparent text-primary hover:bg-primary/10",
-            ButtonVariant.Text => "bg-transparent text-primary hover:bg-primary/10",
-            ButtonVariant.Elevated => "bg-surface text-primary shadow-md hover:shadow-lg hover:bg-primary/10",
-            ButtonVariant.Tonal => "bg-secondary-container text-on-secondary-container hover:bg-secondary-container/80",
+            ButtonVariant.Filled => "bg-primary text-on-primary hover:bg-primary/90 active:bg-primary/80 shadow-sm hover:shadow-md",
+            ButtonVariant.Outlined => "border-2 border-outline bg-transparent text-primary hover:bg-primary/10 active:bg-primary/20",
+            ButtonVariant.Text => "bg-transparent text-primary hover:bg-primary/10 active:bg-primary/20",
+            ButtonVariant.Elevated => "bg-surface text-primary shadow-md hover:shadow-lg hover:bg-primary/10 active:bg-primary/20",
+            ButtonVariant.Tonal => "bg-secondary-container text-on-secondary-container hover:bg-secondary-container/80 active:bg-secondary-container/70",
             _ => ""
         };
     }
@@ -89,14 +80,27 @@
     private string GetStateClasses()
     {
         var classes = new List<string>();
-        
+
         if (Disabled)
             classes.Add("opacity-50 cursor-not-allowed");
-        
-        if (Type == ButtonType.Toggle && IsPressed)
-            classes.Add("bg-primary text-on-primary");
-            
+
+        if (Type == ButtonType.Toggle && _isPressed)
+            classes.Add(GetTogglePressedClasses());
+
         return string.Join(" ", classes);
+    }
+
+    private string GetTogglePressedClasses()
+    {
+        return Variant switch
+        {
+            ButtonVariant.Filled => "!bg-on-primary !text-primary !shadow-none",
+            ButtonVariant.Outlined => "!bg-primary !text-on-primary !border-primary",
+            ButtonVariant.Text => "!bg-primary !text-on-primary",
+            ButtonVariant.Elevated => "!bg-primary !text-on-primary !shadow-sm",
+            ButtonVariant.Tonal => "!bg-primary !text-on-primary",
+            _ => ""
+        };
     }
 
     private string GetIconClasses()
@@ -104,7 +108,7 @@
         return Size switch
         {
             ButtonSize.ExtraSmall => "icon-20 mr-[4px]",
-            ButtonSize.Small => "icon-20 mr-[8px]", 
+            ButtonSize.Small => "icon-20 mr-[8px]",
             ButtonSize.Medium => "icon-24 mr-[8px]",
             ButtonSize.Large => "icon-32 mr-[12px]",
             ButtonSize.ExtraLarge => "icon-40 mr-[16px]",

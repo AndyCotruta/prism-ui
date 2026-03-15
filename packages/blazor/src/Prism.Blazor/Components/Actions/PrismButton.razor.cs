@@ -64,14 +64,21 @@ public partial class PrismButton
     /// </summary>
     [Parameter] public string HtmlType { get; set; } = "button";
 
+    private bool _isPressed;
+
+    protected override void OnParametersSet()
+    {
+        _isPressed = IsPressed;
+    }
+
     private async Task HandleClick(MouseEventArgs args)
     {
         if (Disabled) return;
 
         if (Type == ButtonType.Toggle)
         {
-            IsPressed = !IsPressed;
-            await OnToggle.InvokeAsync(IsPressed);
+            _isPressed = !_isPressed;
+            await OnToggle.InvokeAsync(_isPressed);
         }
 
         await OnClick.InvokeAsync(args);

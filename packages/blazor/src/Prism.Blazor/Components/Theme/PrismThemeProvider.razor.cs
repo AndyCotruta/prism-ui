@@ -22,15 +22,15 @@ public partial class PrismThemeProvider
         {
             try
             {
-                Console.WriteLine("📦 [EuroThemeProvider] Importing theme generator module...");
+                Console.WriteLine("📦 [PrismThemeProvider] Importing theme generator module...");
                 jsModule = await JSRuntime.InvokeAsync<IJSObjectReference>("import", "./_content/Prism.Blazor/js/theme-generator.js");
-                Console.WriteLine("✅ [EuroThemeProvider] Theme generator module imported");
+                Console.WriteLine("✅ [PrismThemeProvider] Theme generator module imported");
                 
                 await ApplyTheme();
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ [EuroThemeProvider] Error importing module: {ex.Message}");
+                Console.WriteLine($"❌ [PrismThemeProvider] Error importing module: {ex.Message}");
             }
         }
         else if (PrimaryColor != _currentPrimaryColor || DarkMode != _currentDarkMode)
