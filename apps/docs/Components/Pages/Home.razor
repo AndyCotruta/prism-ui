@@ -1,51 +1,325 @@
 @page "/"
+@layout MarketingLayout
+@inject IJSRuntime JSRuntime
 
 <PageTitle>Prism UI - Material You Design System</PageTitle>
 
-@* Temporary test content to verify MarketingLayout, TopNav, and Footer render correctly *@
-<section class="mx-auto max-w-4xl px-4 py-24 text-center sm:px-6 lg:px-8">
-    <h1 class="text-4xl font-bold tracking-tight text-on-surface sm:text-5xl lg:text-6xl">
-        Build with
-        <span class="text-primary">Material You</span>
-    </h1>
-    <p class="mx-auto mt-6 max-w-2xl text-lg text-on-surface-variant">
-        A cross-framework design system built with Material You principles and Tailwind CSS.
-        Beautiful, accessible, and themeable out of the box.
-    </p>
-    <div class="mt-10 flex items-center justify-center gap-4">
-        <a href="/docs/installation"
-           class="rounded-full bg-primary px-8 py-3 text-sm font-semibold text-on-primary shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110 no-underline">
-            Get Started
-        </a>
-        <a href="/docs/components"
-           class="rounded-full border border-outline px-8 py-3 text-sm font-semibold text-on-surface transition-all duration-200 hover:bg-on-surface/8 no-underline">
-            Components
-        </a>
+@* ═══════════════════════════════════════════════════════════════════
+   HERO SECTION — above the fold
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="relative overflow-hidden">
+
+    @* Ambient glow *@
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <div class="h-[600px] w-[600px] rounded-full bg-primary/10 blur-[120px]"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-5xl px-4 py-24 text-center sm:px-6 md:py-32 lg:px-8">
+
+        @* Alpha badge *@
+        <div data-animate="fade-up" class="mb-8 flex justify-center">
+            <span class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+                <span class="relative flex h-2 w-2">
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/60"></span>
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-primary"></span>
+                </span>
+                v0.1 &mdash; Now in public alpha
+            </span>
+        </div>
+
+        @* Headline *@
+        <h1 data-animate="fade-up" data-animate-delay="100"
+            class="text-5xl font-extrabold tracking-tight leading-tight text-on-surface md:text-6xl">
+            Build beautiful interfaces
+            <br />
+            <span class="bg-gradient-to-r from-primary via-tertiary to-secondary bg-clip-text text-transparent">
+                with Material You
+            </span>
+        </h1>
+
+        @* Tagline *@
+        <p data-animate="fade-up" data-animate-delay="200"
+           class="mx-auto mt-6 max-w-xl text-lg text-on-surface-variant">
+            A cross-framework design system that brings Google's Material You theming
+            to Blazor, React, and Vue. One seed color. Infinite possibilities.
+        </p>
+
+        @* Dual CTAs *@
+        <div data-animate="fade-up" data-animate-delay="300"
+             class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a href="/docs/installation"
+               class="inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3 font-semibold text-on-primary shadow-lg transition-all duration-200 hover:shadow-xl hover:brightness-110 no-underline">
+                Get Started
+                <span class="material-symbols-outlined icon-20">arrow_forward</span>
+            </a>
+            <a href="/docs/components"
+               class="inline-flex items-center gap-2 rounded-xl border border-outline px-7 py-3 font-semibold text-on-surface transition-all duration-200 hover:bg-on-surface/5 no-underline">
+                View Components
+            </a>
+        </div>
+
+        @* Code preview *@
+        <div data-animate="fade-up" data-animate-delay="400"
+             class="mx-auto mt-16 max-w-lg">
+            <div class="rounded-xl border border-outline/20 bg-[#0d1117] shadow-2xl">
+                @* Terminal header with dots *@
+                <div class="flex items-center gap-2 border-b border-white/5 px-4 py-3">
+                    <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
+                    <span class="h-3 w-3 rounded-full bg-[#febc2e]"></span>
+                    <span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
+                    <span class="ml-3 text-xs text-gray-500">App.razor</span>
+                </div>
+                @* Code content *@
+                <pre class="overflow-x-auto p-5 text-left text-sm leading-relaxed"><code><span class="text-gray-500 italic">// One line. Full theme.</span>
+<span class="text-red-400">&lt;PrismThemeProvider</span> <span class="text-sky-300">PrimaryColor</span>=<span class="text-green-400">"#6750a4"</span><span class="text-red-400">&gt;</span>
+    <span class="text-red-400">&lt;PrismButton</span> <span class="text-sky-300">Text</span>=<span class="text-green-400">"Hello, Prism"</span> <span class="text-red-400">/&gt;</span>
+<span class="text-red-400">&lt;/PrismThemeProvider&gt;</span></code></pre>
+            </div>
+        </div>
     </div>
 </section>
 
-<section class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="grid gap-6 sm:grid-cols-3">
-        <div class="rounded-2xl bg-surface-container p-6">
-            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/12">
-                <span class="material-symbols-outlined icon-24 text-primary">palette</span>
-            </div>
-            <h3 class="font-semibold text-on-surface">Dynamic Theming</h3>
-            <p class="mt-2 text-sm text-on-surface-variant">Full Material You color system generated from a single seed color.</p>
-        </div>
-        <div class="rounded-2xl bg-surface-container p-6">
-            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/12">
-                <span class="material-symbols-outlined icon-24 text-primary">code</span>
-            </div>
-            <h3 class="font-semibold text-on-surface">Cross-Framework</h3>
-            <p class="mt-2 text-sm text-on-surface-variant">Built for Blazor today, React and Vue coming soon.</p>
-        </div>
-        <div class="rounded-2xl bg-surface-container p-6">
-            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/12">
-                <span class="material-symbols-outlined icon-24 text-primary">accessibility_new</span>
-            </div>
-            <h3 class="font-semibold text-on-surface">Accessible</h3>
-            <p class="mt-2 text-sm text-on-surface-variant">WCAG 2.1 AA compliant with proper ARIA attributes and keyboard navigation.</p>
+@* ═══════════════════════════════════════════════════════════════════
+   SOCIAL PROOF — framework badges
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="border-y border-outline/10 bg-surface-container-low/50">
+    <div class="mx-auto max-w-5xl px-4 py-12 text-center sm:px-6 lg:px-8">
+        <p data-animate="fade-up"
+           class="text-xs font-semibold uppercase tracking-widest text-on-surface-variant">
+            Built for every framework
+        </p>
+        <div data-animate="fade-up" data-animate-delay="100"
+             class="mt-6 flex flex-wrap items-center justify-center gap-6">
+            @* Blazor *@
+            <span class="inline-flex items-center gap-2 rounded-full border border-outline/20 bg-surface px-5 py-2 text-sm font-medium text-on-surface-variant">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.834 8.101a13.912 13.912 0 01-13.643 11.72 10.105 10.105 0 01-1.994-.12 6.111 6.111 0 01-5.082-5.761 5.934 5.934 0 011.752-4.564 5.015 5.015 0 01-.64-2.865A5.108 5.108 0 019.196.493a8.042 8.042 0 014.44 2.9 12.258 12.258 0 013.849-.434 7.326 7.326 0 016.349 5.142zM11.239 16.9a3.926 3.926 0 002.758-1.094 3.076 3.076 0 00.932-2.377c0-1.252-.664-2.482-2.351-2.482-1.644 0-3.329 1.32-3.744 3.016a3.123 3.123 0 00.405 2.937z"/>
+                </svg>
+                Blazor
+            </span>
+            @* React *@
+            <span class="inline-flex items-center gap-2 rounded-full border border-outline/20 bg-surface px-5 py-2 text-sm font-medium text-on-surface-variant">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M14.23 12.004a2.236 2.236 0 01-2.235 2.236 2.236 2.236 0 01-2.236-2.236 2.236 2.236 0 012.235-2.236 2.236 2.236 0 012.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.31 0-.592.058-.837.166C4.963 2.137 4.5 3.411 4.5 5.304c0 1.736.633 3.865 1.713 5.928C4.861 12.93 4.5 14.511 4.5 15.804c0 1.894.463 3.168 1.766 3.804.245.108.527.166.837.166 1.345 0 3.107-.96 4.888-2.622 1.78 1.653 3.541 2.602 4.887 2.602.31 0 .592-.058.837-.166 1.303-.636 1.766-1.91 1.766-3.804 0-1.293-.361-2.874-1.013-4.572 1.08-2.063 1.713-4.192 1.713-5.928 0-1.893-.463-3.167-1.766-3.804a1.887 1.887 0 00-.837-.166zM12 15.21c-1.785 0-3.42-.755-4.472-1.868a10.658 10.658 0 01-.758-1.195c.365-.727.8-1.487 1.31-2.252a22.45 22.45 0 011.72-2.23c.556-.61 1.12-1.152 1.672-1.61.11-.093.22-.183.328-.27.11.087.22.177.328.27.552.458 1.116 1 1.672 1.61a22.45 22.45 0 011.72 2.23c.51.765.945 1.525 1.31 2.252a10.658 10.658 0 01-.758 1.195C14.42 14.455 12.785 15.21 12 15.21z"/>
+                </svg>
+                React
+                <span class="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold text-primary">SOON</span>
+            </span>
+            @* Vue *@
+            <span class="inline-flex items-center gap-2 rounded-full border border-outline/20 bg-surface px-5 py-2 text-sm font-medium text-on-surface-variant">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M24 1.61h-9.94L12 5.16 9.94 1.61H0l12 20.78L24 1.61zM12 14.08L5.16 2.23h4.43L12 6.41l2.41-4.18h4.43L12 14.08z"/>
+                </svg>
+                Vue
+                <span class="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold text-primary">SOON</span>
+            </span>
         </div>
     </div>
 </section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   FEATURE CARDS
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+
+    <div class="text-center" data-animate="fade-up">
+        <p class="text-xs font-semibold uppercase tracking-widest text-primary">
+            Why Prism UI
+        </p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+            Everything you need, nothing you don't
+        </h2>
+    </div>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+
+        @* Card 1: Dynamic Theming *@
+        <div data-animate="fade-up" data-animate-delay="0"
+             class="group rounded-2xl border border-outline/10 bg-surface p-8 transition-all duration-300 hover:border-primary/30 hover:shadow-lg">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+                <span class="material-symbols-outlined icon-24 text-primary">palette</span>
+            </div>
+            <h3 class="text-lg font-bold text-on-surface">Dynamic Theming</h3>
+            <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                Provide a single seed color and watch the entire Material You palette
+                generate automatically — primary, secondary, tertiary, surfaces, and
+                all container variants.
+            </p>
+        </div>
+
+        @* Card 2: Cross-Framework *@
+        <div data-animate="fade-up" data-animate-delay="100"
+             class="group rounded-2xl border border-outline/10 bg-surface p-8 transition-all duration-300 hover:border-primary/30 hover:shadow-lg">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary/10">
+                <span class="material-symbols-outlined icon-24 text-secondary">device_hub</span>
+            </div>
+            <h3 class="text-lg font-bold text-on-surface">Cross-Framework</h3>
+            <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                Write once, use everywhere. Prism UI ships native components for
+                Blazor today, with React and Vue support on the roadmap — all sharing
+                the same design tokens.
+            </p>
+        </div>
+
+        @* Card 3: Tailwind Native *@
+        <div data-animate="fade-up" data-animate-delay="200"
+             class="group rounded-2xl border border-outline/10 bg-surface p-8 transition-all duration-300 hover:border-primary/30 hover:shadow-lg">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-tertiary/10">
+                <span class="material-symbols-outlined icon-24 text-tertiary">bolt</span>
+            </div>
+            <h3 class="text-lg font-bold text-on-surface">Tailwind Native</h3>
+            <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                Built on Tailwind CSS v4 with Material You design tokens mapped
+                to utility classes. Use <code class="rounded bg-surface-variant/50 px-1 py-0.5 font-mono text-xs">bg-primary</code>
+                just like any other Tailwind color.
+            </p>
+        </div>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   LIVE THEME DEMO (interactive island)
+   ═══════════════════════════════════════════════════════════════════ *@
+<div class="border-y border-outline/10 bg-surface-container-lowest/50">
+    <LiveThemeDemo />
+</div>
+
+@* ═══════════════════════════════════════════════════════════════════
+   CODE EXAMPLES — 3-step walkthrough
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="mx-auto max-w-5xl px-4 py-24 sm:px-6 lg:px-8">
+
+    <div class="text-center" data-animate="fade-up">
+        <p class="text-xs font-semibold uppercase tracking-widest text-primary">
+            Quick start
+        </p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+            Get started in minutes
+        </h2>
+    </div>
+
+    <div class="mt-14 space-y-12">
+
+        @* Step 1: Install *@
+        <div data-animate="fade-up" class="flex gap-6">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-on-primary">
+                1
+            </div>
+            <div class="min-w-0 flex-1">
+                <h3 class="text-lg font-bold text-on-surface">Install the package</h3>
+                <p class="mt-1 text-sm text-on-surface-variant">
+                    Add Prism UI to your Blazor project with a single command.
+                </p>
+                <div class="mt-4">
+                    <div class="rounded-xl border border-outline/20 bg-[#0d1117]">
+                        <pre class="overflow-x-auto p-5 text-sm leading-relaxed"><code><span class="text-gray-500">$</span> <span class="text-green-400">dotnet add package Prism.Blazor</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* Step 2: Theme *@
+        <div data-animate="fade-up" data-animate-delay="100" class="flex gap-6">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-on-primary">
+                2
+            </div>
+            <div class="min-w-0 flex-1">
+                <h3 class="text-lg font-bold text-on-surface">Wrap with a theme provider</h3>
+                <p class="mt-1 text-sm text-on-surface-variant">
+                    Set your brand color once. The entire Material You palette is generated for you.
+                </p>
+                <div class="mt-4">
+                    <div class="rounded-xl border border-outline/20 bg-[#0d1117]">
+                        <pre class="overflow-x-auto p-5 text-sm leading-relaxed"><code><span class="text-red-400">&lt;PrismThemeProvider</span> <span class="text-sky-300">PrimaryColor</span>=<span class="text-green-400">"#6750a4"</span><span class="text-red-400">&gt;</span>
+    <span class="text-purple-400">@@Body</span>
+<span class="text-red-400">&lt;/PrismThemeProvider&gt;</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* Step 3: Build *@
+        <div data-animate="fade-up" data-animate-delay="200" class="flex gap-6">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-on-primary">
+                3
+            </div>
+            <div class="min-w-0 flex-1">
+                <h3 class="text-lg font-bold text-on-surface">Start building</h3>
+                <p class="mt-1 text-sm text-on-surface-variant">
+                    Use ready-made components that automatically adapt to your theme.
+                </p>
+                <div class="mt-4">
+                    <div class="rounded-xl border border-outline/20 bg-[#0d1117]">
+                        <pre class="overflow-x-auto p-5 text-sm leading-relaxed"><code><span class="text-red-400">&lt;PrismButton</span> <span class="text-sky-300">Text</span>=<span class="text-green-400">"Save Changes"</span>
+              <span class="text-sky-300">Variant</span>=<span class="text-green-400">"ButtonVariant.Filled"</span>
+              <span class="text-sky-300">LeadingIcon</span>=<span class="text-green-400">"check"</span> <span class="text-red-400">/&gt;</span>
+
+<span class="text-red-400">&lt;PrismButton</span> <span class="text-sky-300">Text</span>=<span class="text-green-400">"Cancel"</span>
+              <span class="text-sky-300">Variant</span>=<span class="text-green-400">"ButtonVariant.Outlined"</span> <span class="text-red-400">/&gt;</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   FINAL CTA BANNER
+   ═══════════════════════════════════════════════════════════════════ *@
+<section class="relative overflow-hidden border-t border-outline/10">
+    @* Background glow *@
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <div class="h-[400px] w-[600px] rounded-full bg-primary/8 blur-[100px]"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 md:py-32 lg:px-8"
+         data-animate="fade-up">
+        <h2 class="text-3xl font-extrabold tracking-tight text-on-surface md:text-4xl">
+            Ready to build something beautiful?
+        </h2>
+        <p class="mx-auto mt-4 max-w-lg text-on-surface-variant">
+            Join the alpha and start creating polished, themeable interfaces today.
+            Open source and free forever.
+        </p>
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a href="/docs/installation"
+               class="inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3.5 font-semibold text-on-primary shadow-lg transition-all duration-200 hover:shadow-xl hover:brightness-110 no-underline">
+                Get Started
+                <span class="material-symbols-outlined icon-20">arrow_forward</span>
+            </a>
+            <a href="https://github.com/AristideMusic/prism-ui"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 rounded-xl border border-outline px-8 py-3.5 font-semibold text-on-surface transition-all duration-200 hover:bg-on-surface/5 no-underline">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                </svg>
+                Star on GitHub
+            </a>
+        </div>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   SCROLL ANIMATIONS — wire up IntersectionObserver
+   ═══════════════════════════════════════════════════════════════════ *@
+@code {
+    private IJSObjectReference? _scrollModule;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                _scrollModule = await JSRuntime.InvokeAsync<IJSObjectReference>(
+                    "import", "./js/scroll-animations.js");
+                await _scrollModule.InvokeVoidAsync("initScrollAnimations");
+            }
+            catch
+            {
+                // Scroll animations are progressive enhancement — not critical
+            }
+        }
+    }
+}
