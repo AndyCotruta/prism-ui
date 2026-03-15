@@ -9,7 +9,7 @@ namespace Prism.Docs.Components.Shared.Showcase;
 /// Syntax-highlighted code block with copy-to-clipboard functionality.
 /// Uses regex-based tokenization for Razor/HTML highlighting.
 /// </summary>
-public partial class CodeBlock
+public partial class CodeBlock : IAsyncDisposable
 {
     /// <summary>
     /// The raw code string to display.
@@ -33,7 +33,15 @@ public partial class CodeBlock
     public required IJSRuntime JSRuntime { get; set; }
 
     private bool _copied;
-    private string HighlightedCode => Highlight(Code);
+    private string _highlightedCode = string.Empty;
+    private readonly CancellationTokenSource _cts = new();
+
+    private string HighlightedCode => _highlightedCode;
+
+    protected override void OnParametersSet()
+    {
+        _highlightedCode = Highlight(Code);
+    }
 
     private async Task CopyToClipboard()
     {
@@ -43,15 +51,23 @@ public partial class CodeBlock
             _copied = true;
             StateHasChanged();
 
-            // Reset "Copied!" text after 2 seconds
-            await Task.Delay(2000);
+            await Task.Delay(2000, _cts.Token);
             _copied = false;
             StateHasChanged();
         }
+        catch (OperationCanceledException) { }
+        catch (JSDisconnectedException) { }
         catch
         {
             // Clipboard API may fail in non-secure contexts; silently ignore
         }
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        _cts.Cancel();
+        _cts.Dispose();
+        return ValueTask.CompletedTask;
     }
 
     /// <summary>

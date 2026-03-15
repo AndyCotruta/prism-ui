@@ -76,8 +76,6 @@ public partial class PropsTable
     {
         var propType = prop.PropertyType;
         var underlyingType = Nullable.GetUnderlyingType(propType) ?? propType;
-        var isNullable = Nullable.GetUnderlyingType(propType) != null
-                         || (propType.IsClass && prop.PropertyType.IsGenericType is false);
 
         // Type display name
         var typeDisplay = GetTypeDisplayName(propType);

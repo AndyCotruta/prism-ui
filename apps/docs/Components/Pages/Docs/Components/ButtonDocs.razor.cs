@@ -31,7 +31,7 @@ public partial class ButtonDocs
         get
         {
             var sb = new StringBuilder("<PrismButton");
-            sb.Append($" Text=\"{_playText}\"");
+            sb.Append($" Text=\"{System.Web.HttpUtility.HtmlEncode(_playText)}\"");
 
             if (_playVariant != ButtonVariant.Filled)
                 sb.Append($"\n             Variant=\"ButtonVariant.{_playVariant}\"");

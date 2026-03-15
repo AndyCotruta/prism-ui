@@ -14,6 +14,8 @@
     </ul>
 </nav>
 
+@implements IAsyncDisposable
+
 @code {
     private IJSObjectReference? _tocModule;
     private IJSObjectReference? _tocObserver;
@@ -38,9 +40,22 @@
 
             _tocObserver = await _tocModule.InvokeAsync<IJSObjectReference>("initDocsToc");
         }
-        catch
+        catch (JSDisconnectedException) { }
+        catch (TaskCanceledException) { }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
         {
-            // TOC is progressive enhancement — silently ignore failures
+            if (_tocModule is not null && _tocObserver is not null)
+                await _tocModule.InvokeVoidAsync("destroyDocsToc", _tocObserver);
+            if (_tocObserver is not null)
+                await _tocObserver.DisposeAsync();
+            if (_tocModule is not null)
+                await _tocModule.DisposeAsync();
         }
+        catch (JSDisconnectedException) { }
+        catch (TaskCanceledException) { }
     }
 }
