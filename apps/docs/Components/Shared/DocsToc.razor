@@ -1,0 +1,46 @@
+@*
+    DocsToc — Dynamic Table of Contents island.
+
+    Renders as an Interactive Server island inside DocsLayout's SSR shell.
+    On first render, calls docs-toc.js to scan section[id] elements in the
+    main content area and populate the TOC navigation list.
+*@
+@inject IJSRuntime JSRuntime
+
+<nav aria-label="On this page" class="px-4 py-6">
+    <h4 class="mb-3 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">On this page</h4>
+    <ul id="docs-toc-list" class="space-y-1.5 text-sm">
+        @* Populated by docs-toc.js after first render *@
+    </ul>
+</nav>
+
+@code {
+    private IJSObjectReference? _tocModule;
+    private IJSObjectReference? _tocObserver;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await InitTocAsync();
+        }
+    }
+
+    private async Task InitTocAsync()
+    {
+        try
+        {
+            // Slight delay to ensure page content sections are in the DOM
+            await Task.Delay(200);
+
+            _tocModule ??= await JSRuntime.InvokeAsync<IJSObjectReference>(
+                "import", "./js/docs-toc.js");
+
+            _tocObserver = await _tocModule.InvokeAsync<IJSObjectReference>("initDocsToc");
+        }
+        catch
+        {
+            // TOC is progressive enhancement — silently ignore failures
+        }
+    }
+}

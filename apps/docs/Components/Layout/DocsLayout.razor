@@ -3,11 +3,11 @@
 @*
     DocsLayout — three-column docs layout (SSR).
 
-    Interactive parts are rendered as islands:
+    Interactive islands:
     - DocsThemeInit: initializes PrismThemeProvider (JS interop) to apply Material You
       CSS variables globally on document.documentElement.
     - DocsSidebar: collapsible navigation sections via Blazor @onclick.
-    The layout itself and page content render via SSR for fast initial load.
+    - DocsToc: dynamic right-rail TOC that scans section[id] elements on first render.
 *@
 
 @* Theme initializer — interactive island that applies Material You CSS vars globally *@
@@ -50,29 +50,9 @@
         </div>
     </main>
 
-    @* Right: on-this-page TOC rail (hidden on tablet/mobile) *@
-    <aside class="hidden xl:block sticky top-16 h-[calc(100vh-4rem)] w-48 shrink-0 overflow-y-auto border-l border-outline/20 bg-surface">
-        <nav aria-label="On this page" class="px-4 py-6">
-            <h4 class="mb-3 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">On this page</h4>
-            <ul class="space-y-2 text-sm">
-                @* Placeholder TOC items — will be populated by page content in a future chunk *@
-                <li>
-                    <a href="#" class="text-on-surface-variant hover:text-on-surface transition-colors duration-150 no-underline">
-                        Overview
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="text-on-surface-variant hover:text-on-surface transition-colors duration-150 no-underline">
-                        Usage
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="text-on-surface-variant hover:text-on-surface transition-colors duration-150 no-underline">
-                        API
-                    </a>
-                </li>
-            </ul>
-        </nav>
+    @* Right: on-this-page TOC rail — DocsToc interactive island populates the list *@
+    <aside class="hidden xl:block sticky top-16 h-[calc(100vh-4rem)] w-52 shrink-0 overflow-y-auto border-l border-outline/20 bg-surface">
+        <DocsToc @rendermode="InteractiveServer" />
     </aside>
 
 </div>

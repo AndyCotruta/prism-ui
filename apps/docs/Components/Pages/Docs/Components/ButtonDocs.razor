@@ -1,0 +1,247 @@
+@page "/docs/components/button"
+@layout DocsLayout
+@namespace Prism.Docs.Components.Pages.Docs.Components
+@using Prism.Blazor.Components.Actions
+
+<PageTitle>Button — Prism UI</PageTitle>
+
+@* ═══════════════════════════════════════════════════════════════════
+   PAGE HEADER
+   ═══════════════════════════════════════════════════════════════════ *@
+<div class="mb-10">
+    @* Breadcrumb *@
+    <div class="mb-3 flex items-center gap-2 text-sm text-on-surface-variant">
+        <a href="/docs" class="no-underline hover:text-on-surface transition-colors duration-150">Docs</a>
+        <span class="material-symbols-outlined icon-14">chevron_right</span>
+        <span class="text-on-surface-variant/60">Actions</span>
+        <span class="material-symbols-outlined icon-14">chevron_right</span>
+        <span>Button</span>
+    </div>
+
+    <div class="flex items-start justify-between gap-6">
+        <div>
+            <h1 class="text-4xl font-extrabold tracking-tight text-on-surface">Button</h1>
+            <p class="mt-3 max-w-2xl text-lg text-on-surface-variant">
+                A Material You button with five semantic variants, five sizes,
+                optional icon support, and a stateful toggle mode.
+            </p>
+        </div>
+        @* Component badges *@
+        <div class="hidden sm:flex shrink-0 flex-col gap-2 text-right">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/8 px-3 py-1 text-xs font-medium text-primary">
+                <span class="material-symbols-outlined icon-14">check_circle</span>
+                Stable
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-outline/20 bg-surface-container px-3 py-1 text-xs font-medium text-on-surface-variant">
+                <code class="font-mono">PrismButton</code>
+            </span>
+        </div>
+    </div>
+</div>
+
+@* ═══════════════════════════════════════════════════════════════════
+   PLAYGROUND
+   ═══════════════════════════════════════════════════════════════════ *@
+<section id="playground" class="mb-12 scroll-mt-20">
+    <h2 class="mb-4 text-xl font-bold text-on-surface">Playground</h2>
+    <p class="mb-5 text-sm text-on-surface-variant">
+        Experiment with all button properties live. The code snippet updates in real time.
+    </p>
+
+    <ComponentPlayground Code="@PlaygroundCode">
+        <Preview>
+            <PrismButton Text="@_playText"
+                         Variant="@_playVariant"
+                         Size="@_playSize"
+                         Shape="@_playShape"
+                         LeadingIcon="@(_playIcon ? "favorite" : null)"
+                         Disabled="@_playDisabled" />
+        </Preview>
+        <Controls>
+            @* Variant *@
+            <div>
+                <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Variant</div>
+                <div class="flex flex-wrap gap-1.5">
+                    @foreach (var v in Enum.GetValues<ButtonVariant>())
+                    {
+                        <button type="button"
+                                class="rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer @(_playVariant == v
+                                    ? "border-primary bg-primary text-on-primary"
+                                    : "border-outline/40 bg-surface text-on-surface-variant hover:border-primary/40 hover:text-on-surface")"
+                                @onclick="() => SetVariant(v)">
+                            @v
+                        </button>
+                    }
+                </div>
+            </div>
+
+            @* Size *@
+            <div>
+                <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Size</div>
+                <div class="flex flex-wrap gap-1.5">
+                    @foreach (var s in Enum.GetValues<ButtonSize>())
+                    {
+                        <button type="button"
+                                class="rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer @(_playSize == s
+                                    ? "border-primary bg-primary text-on-primary"
+                                    : "border-outline/40 bg-surface text-on-surface-variant hover:border-primary/40 hover:text-on-surface")"
+                                @onclick="() => SetSize(s)">
+                            @s
+                        </button>
+                    }
+                </div>
+            </div>
+
+            @* Shape *@
+            <div>
+                <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Shape</div>
+                <div class="flex flex-wrap gap-1.5">
+                    @foreach (var sh in Enum.GetValues<ButtonShape>())
+                    {
+                        <button type="button"
+                                class="rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer @(_playShape == sh
+                                    ? "border-primary bg-primary text-on-primary"
+                                    : "border-outline/40 bg-surface text-on-surface-variant hover:border-primary/40 hover:text-on-surface")"
+                                @onclick="() => SetShape(sh)">
+                            @sh
+                        </button>
+                    }
+                </div>
+            </div>
+
+            @* Toggles *@
+            <div>
+                <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Options</div>
+                <div class="flex flex-wrap gap-2">
+                    @* Icon toggle *@
+                    <button type="button"
+                            class="flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer @(_playIcon
+                                ? "border-primary bg-primary text-on-primary"
+                                : "border-outline/40 bg-surface text-on-surface-variant hover:border-primary/40 hover:text-on-surface")"
+                            @onclick="ToggleIcon">
+                        <span class="material-symbols-outlined icon-14">favorite</span>
+                        Icon
+                    </button>
+                    @* Disabled toggle *@
+                    <button type="button"
+                            class="flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer @(_playDisabled
+                                ? "border-error bg-error text-on-error"
+                                : "border-outline/40 bg-surface text-on-surface-variant hover:border-primary/40 hover:text-on-surface")"
+                            @onclick="ToggleDisabled">
+                        <span class="material-symbols-outlined icon-14">block</span>
+                        Disabled
+                    </button>
+                </div>
+            </div>
+        </Controls>
+    </ComponentPlayground>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   VARIANTS EXAMPLE
+   ═══════════════════════════════════════════════════════════════════ *@
+<ComponentExample Title="Variants"
+                  Description="Five semantic variants map to Material You's button roles. Use Filled for primary actions, Tonal for secondary, Outlined for alternatives, and Text for low-emphasis."
+                  Code="@_variantsCode">
+    <PrismButton Text="Elevated" Variant="ButtonVariant.Elevated" />
+    <PrismButton Text="Filled" Variant="ButtonVariant.Filled" />
+    <PrismButton Text="Tonal" Variant="ButtonVariant.Tonal" />
+    <PrismButton Text="Outlined" Variant="ButtonVariant.Outlined" />
+    <PrismButton Text="Text" Variant="ButtonVariant.Text" />
+</ComponentExample>
+
+@* ═══════════════════════════════════════════════════════════════════
+   SIZES EXAMPLE
+   ═══════════════════════════════════════════════════════════════════ *@
+<ComponentExample Title="Sizes"
+                  Description="Five sizes range from ExtraSmall (compact toolbars) to ExtraLarge (hero CTAs). Each size scales the padding, font size, and line height together."
+                  Code="@_sizesCode">
+    <div class="flex flex-wrap items-end gap-4">
+        <PrismButton Text="XS" Size="ButtonSize.ExtraSmall" />
+        <PrismButton Text="Small" Size="ButtonSize.Small" />
+        <PrismButton Text="Medium" Size="ButtonSize.Medium" />
+        <PrismButton Text="Large" Size="ButtonSize.Large" />
+        <PrismButton Text="XL" Size="ButtonSize.ExtraLarge" />
+    </div>
+</ComponentExample>
+
+@* ═══════════════════════════════════════════════════════════════════
+   SHAPES EXAMPLE
+   ═══════════════════════════════════════════════════════════════════ *@
+<ComponentExample Title="Shapes"
+                  Description="Round uses fully-rounded pill corners (Material You default). Square uses md rounded corners for a more traditional look."
+                  Code="@_shapesCode">
+    <PrismButton Text="Round" Shape="ButtonShape.Round" />
+    <PrismButton Text="Square" Shape="ButtonShape.Square" />
+    <PrismButton Text="Round Outlined" Variant="ButtonVariant.Outlined" Shape="ButtonShape.Round" />
+    <PrismButton Text="Square Outlined" Variant="ButtonVariant.Outlined" Shape="ButtonShape.Square" />
+</ComponentExample>
+
+@* ═══════════════════════════════════════════════════════════════════
+   ICONS EXAMPLE
+   ═══════════════════════════════════════════════════════════════════ *@
+<ComponentExample Title="Icons"
+                  Description="Use the LeadingIcon parameter with any Material Symbols icon name. The icon scales automatically with the button size."
+                  Code="@_iconsCode">
+    <PrismButton Text="Search" LeadingIcon="search" Variant="ButtonVariant.Filled" />
+    <PrismButton Text="Add" LeadingIcon="add" Variant="ButtonVariant.Tonal" />
+    <PrismButton Text="Favorite" LeadingIcon="favorite" Variant="ButtonVariant.Outlined" />
+    <PrismButton Text="Settings" LeadingIcon="settings" Variant="ButtonVariant.Text" />
+    <PrismButton Text="Upload" LeadingIcon="upload" Variant="ButtonVariant.Elevated" />
+</ComponentExample>
+
+@* ═══════════════════════════════════════════════════════════════════
+   TOGGLE EXAMPLE
+   ═══════════════════════════════════════════════════════════════════ *@
+<ComponentExample Title="Toggle"
+                  Description="Set Type to Toggle to create a stateful on/off button. The button tracks its own pressed state and inverts its colors when active. Use OnToggle to receive the new state."
+                  Code="@_toggleCode">
+    <div class="flex flex-wrap items-center gap-4">
+        <PrismButton Text="@(_toggle1 ? "Liked" : "Like")"
+                     LeadingIcon="favorite"
+                     Type="ButtonType.Toggle"
+                     Variant="ButtonVariant.Outlined"
+                     IsPressed="@_toggle1"
+                     OnToggle="@((pressed) => _toggle1 = pressed)" />
+
+        <PrismButton Text="@(_toggle2 ? "Subscribed" : "Subscribe")"
+                     LeadingIcon="@(_toggle2 ? "notifications_active" : "notifications")"
+                     Type="ButtonType.Toggle"
+                     Variant="ButtonVariant.Tonal"
+                     IsPressed="@_toggle2"
+                     OnToggle="@((pressed) => _toggle2 = pressed)" />
+
+        <PrismButton Text="@(_toggle3 ? "Saved" : "Save")"
+                     LeadingIcon="bookmark"
+                     Type="ButtonType.Toggle"
+                     Variant="ButtonVariant.Filled"
+                     IsPressed="@_toggle3"
+                     OnToggle="@((pressed) => _toggle3 = pressed)" />
+    </div>
+</ComponentExample>
+
+@* ═══════════════════════════════════════════════════════════════════
+   DISABLED EXAMPLE
+   ═══════════════════════════════════════════════════════════════════ *@
+<ComponentExample Title="Disabled"
+                  Description="The Disabled parameter is inherited from PrismComponentBase. Disabled buttons reduce opacity and suppress click events."
+                  Code="@_disabledCode">
+    <PrismButton Text="Elevated" Variant="ButtonVariant.Elevated" Disabled="true" />
+    <PrismButton Text="Filled" Variant="ButtonVariant.Filled" Disabled="true" />
+    <PrismButton Text="Tonal" Variant="ButtonVariant.Tonal" Disabled="true" />
+    <PrismButton Text="Outlined" Variant="ButtonVariant.Outlined" Disabled="true" />
+    <PrismButton Text="Text" Variant="ButtonVariant.Text" Disabled="true" />
+</ComponentExample>
+
+@* ═══════════════════════════════════════════════════════════════════
+   API REFERENCE
+   ═══════════════════════════════════════════════════════════════════ *@
+<section id="api-reference" class="scroll-mt-20">
+    <h2 class="mb-4 text-xl font-bold text-on-surface">API reference</h2>
+    <p class="mb-5 text-sm text-on-surface-variant">
+        All parameters available on <code class="rounded bg-surface-variant/60 px-1.5 py-0.5 font-mono text-xs text-on-surface">PrismButton</code>,
+        including those inherited from <code class="rounded bg-surface-variant/60 px-1.5 py-0.5 font-mono text-xs text-on-surface">PrismComponentBase</code>.
+    </p>
+    <PropsTable For="typeof(PrismButton)" />
+</section>
+

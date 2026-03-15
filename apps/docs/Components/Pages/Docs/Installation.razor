@@ -1,0 +1,181 @@
+@page "/docs/installation"
+@layout DocsLayout
+@namespace Prism.Docs.Components.Pages.Docs
+
+<PageTitle>Installation — Prism UI</PageTitle>
+
+@* ═══════════════════════════════════════════════════════════════════
+   PAGE HEADER
+   ═══════════════════════════════════════════════════════════════════ *@
+<div class="mb-10">
+    @* Breadcrumb *@
+    <div class="mb-3 flex items-center gap-2 text-sm text-on-surface-variant">
+        <a href="/docs" class="no-underline hover:text-on-surface transition-colors duration-150">Docs</a>
+        <span class="material-symbols-outlined icon-14">chevron_right</span>
+        <span>Installation</span>
+    </div>
+
+    <h1 class="text-4xl font-extrabold tracking-tight text-on-surface">Installation</h1>
+    <p class="mt-3 max-w-2xl text-lg text-on-surface-variant">
+        Get Prism UI up and running in your Blazor project in under five minutes.
+    </p>
+</div>
+
+@* ═══════════════════════════════════════════════════════════════════
+   PREREQUISITES
+   ═══════════════════════════════════════════════════════════════════ *@
+<section id="prerequisites" class="mb-10 scroll-mt-20">
+    <div class="rounded-xl border border-primary/20 bg-primary/5 p-5">
+        <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined icon-20 text-primary mt-0.5">info</span>
+            <div>
+                <h3 class="font-semibold text-on-surface text-sm">Prerequisites</h3>
+                <ul class="mt-2 space-y-1 text-sm text-on-surface-variant">
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined icon-14 text-primary">check</span>
+                        .NET 8 SDK or later
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined icon-14 text-primary">check</span>
+                        A Blazor Server or Blazor WebAssembly project
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined icon-14 text-primary">check</span>
+                        Tailwind CSS v4 (optional — Prism ships its own compiled output)
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   STEP 1 — INSTALL PACKAGE
+   ═══════════════════════════════════════════════════════════════════ *@
+<section id="step-1-install" class="mb-10 scroll-mt-20">
+    <div class="flex gap-5">
+        @* Step number *@
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-on-primary shadow-sm">
+            1
+        </div>
+        <div class="min-w-0 flex-1">
+            <h2 class="text-xl font-bold text-on-surface">Install the NuGet package</h2>
+            <p class="mt-2 text-sm text-on-surface-variant">
+                Add Prism UI to your project using the .NET CLI or the NuGet Package Manager.
+            </p>
+            <div class="mt-4">
+                <CodeBlock Code="@_installCode" Language="bash" FileName="Terminal" />
+            </div>
+            <p class="mt-3 text-sm text-on-surface-variant">
+                Or search for <code class="rounded bg-surface-variant/60 px-1.5 py-0.5 font-mono text-xs text-on-surface">Prism.Blazor</code> in
+                the Visual Studio NuGet Package Manager.
+            </p>
+        </div>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   STEP 2 — IMPORTS
+   ═══════════════════════════════════════════════════════════════════ *@
+<section id="step-2-imports" class="mb-10 scroll-mt-20">
+    <div class="flex gap-5">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-on-primary shadow-sm">
+            2
+        </div>
+        <div class="min-w-0 flex-1">
+            <h2 class="text-xl font-bold text-on-surface">Add to _Imports.razor</h2>
+            <p class="mt-2 text-sm text-on-surface-variant">
+                Add the Prism namespaces to your <code class="rounded bg-surface-variant/60 px-1.5 py-0.5 font-mono text-xs text-on-surface">_Imports.razor</code> file
+                so you can use components and enums without fully qualifying them.
+            </p>
+            <div class="mt-4">
+                <CodeBlock Code="@_importsCode" FileName="_Imports.razor" />
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   STEP 3 — THEME PROVIDER
+   ═══════════════════════════════════════════════════════════════════ *@
+<section id="step-3-theme-provider" class="mb-10 scroll-mt-20">
+    <div class="flex gap-5">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-on-primary shadow-sm">
+            3
+        </div>
+        <div class="min-w-0 flex-1">
+            <h2 class="text-xl font-bold text-on-surface">Wrap in PrismThemeProvider</h2>
+            <p class="mt-2 text-sm text-on-surface-variant">
+                The <code class="rounded bg-surface-variant/60 px-1.5 py-0.5 font-mono text-xs text-on-surface">PrismThemeProvider</code> component
+                generates the full Material You palette from your seed color and injects the CSS custom properties into the document.
+                Place it high in your component tree — typically in <code class="rounded bg-surface-variant/60 px-1.5 py-0.5 font-mono text-xs text-on-surface">App.razor</code> or your root layout.
+            </p>
+            <div class="mt-4">
+                <CodeBlock Code="@_themeProviderCode" FileName="MainLayout.razor" />
+            </div>
+            <div class="mt-4 rounded-xl border border-secondary/20 bg-secondary/5 p-4">
+                <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined icon-18 text-secondary mt-0.5">tips_and_updates</span>
+                    <p class="text-sm text-on-surface-variant">
+                        The <code class="rounded bg-surface-variant/60 px-1.5 py-0.5 font-mono text-xs text-on-surface">PrimaryColor</code> accepts
+                        any valid hex color. The algorithm will automatically derive secondary, tertiary,
+                        surface, and all tonal variants. Try
+                        <code class="rounded bg-surface-variant/60 px-1.5 py-0.5 font-mono text-xs text-on-surface">#006874</code> for a teal theme
+                        or <code class="rounded bg-surface-variant/60 px-1.5 py-0.5 font-mono text-xs text-on-surface">#b5003f</code> for crimson.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   STEP 4 — FIRST COMPONENT
+   ═══════════════════════════════════════════════════════════════════ *@
+<section id="step-4-first-component" class="mb-10 scroll-mt-20">
+    <div class="flex gap-5">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-on-primary shadow-sm">
+            4
+        </div>
+        <div class="min-w-0 flex-1">
+            <h2 class="text-xl font-bold text-on-surface">Add your first component</h2>
+            <p class="mt-2 text-sm text-on-surface-variant">
+                You're all set. Start adding Prism components to your pages. Here's a quick example
+                showing the main button variants:
+            </p>
+            <div class="mt-4">
+                <CodeBlock Code="@_firstComponentCode" FileName="Counter.razor" />
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ═══════════════════════════════════════════════════════════════════
+   NEXT STEPS
+   ═══════════════════════════════════════════════════════════════════ *@
+<section id="next-steps" class="mb-10 scroll-mt-20">
+    <h2 class="mb-4 text-xl font-bold text-on-surface">Next steps</h2>
+    <div class="grid gap-3 sm:grid-cols-2">
+        <a href="/docs/theming"
+           class="group flex items-start gap-4 rounded-xl border border-outline/20 bg-surface-container p-5 no-underline transition-all duration-200 hover:border-primary/30 hover:shadow-sm">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary/10">
+                <span class="material-symbols-outlined icon-22 text-secondary">palette</span>
+            </div>
+            <div>
+                <div class="font-semibold text-on-surface group-hover:text-primary transition-colors duration-150">Theming</div>
+                <div class="mt-0.5 text-sm text-on-surface-variant">Learn about CSS tokens and dark mode.</div>
+            </div>
+        </a>
+        <a href="/docs/components/button"
+           class="group flex items-start gap-4 rounded-xl border border-outline/20 bg-surface-container p-5 no-underline transition-all duration-200 hover:border-primary/30 hover:shadow-sm">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-tertiary/10">
+                <span class="material-symbols-outlined icon-22 text-tertiary">smart_button</span>
+            </div>
+            <div>
+                <div class="font-semibold text-on-surface group-hover:text-primary transition-colors duration-150">Button</div>
+                <div class="mt-0.5 text-sm text-on-surface-variant">Explore variants, sizes, and the playground.</div>
+            </div>
+        </a>
+    </div>
+</section>
+
