@@ -89,10 +89,8 @@
   }
 }
 
-/* Base state for animated elements (hidden before intersection) */
-[data-animate] {
-  opacity: 0;
-}
+/* Animated elements are visible by default.
+   Scroll animation JS will add entrance effects as progressive enhancement. */
 
 /* Triggered classes */
 .animate-fade-up {

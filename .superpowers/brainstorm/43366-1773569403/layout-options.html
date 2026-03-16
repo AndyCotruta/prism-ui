@@ -1,0 +1,173 @@
+<h2>Docs Site Layout</h2>
+<p class="subtitle">Which structure feels right for Prism UI's component documentation?</p>
+
+<div class="cards">
+  <!-- Option A -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 0; overflow: hidden;">
+      <div style="display: flex; height: 280px; font-size: 12px; font-family: monospace; background: #1a1a2e;">
+        <!-- Sidebar -->
+        <div style="width: 220px; background: #16213e; color: #8892b0; padding: 16px; border-right: 1px solid #2a2a4a; overflow: hidden;">
+          <div style="font-weight: 700; color: #ccd6f6; font-size: 14px; margin-bottom: 16px;">🔷 Prism UI</div>
+          <div style="font-size: 11px; text-transform: uppercase; color: #4a5568; margin-bottom: 8px; font-weight: 600;">Getting Started</div>
+          <div style="padding: 4px 8px; margin-bottom: 2px; color: #8892b0;">Installation</div>
+          <div style="padding: 4px 8px; margin-bottom: 2px; color: #8892b0;">Theming</div>
+          <div style="font-size: 11px; text-transform: uppercase; color: #4a5568; margin: 12px 0 8px; font-weight: 600;">Components</div>
+          <div style="padding: 4px 8px; margin-bottom: 2px; background: rgba(99,102,241,0.15); color: #818cf8; border-radius: 4px;">Button</div>
+          <div style="padding: 4px 8px; margin-bottom: 2px; color: #8892b0;">Card</div>
+          <div style="padding: 4px 8px; margin-bottom: 2px; color: #8892b0;">TextField</div>
+          <div style="padding: 4px 8px; margin-bottom: 2px; color: #8892b0;">Chip</div>
+        </div>
+        <!-- Main content -->
+        <div style="flex: 1; padding: 20px; color: #ccd6f6; overflow: hidden;">
+          <div style="font-size: 22px; font-weight: 700; margin-bottom: 4px;">Button</div>
+          <div style="font-size: 12px; color: #8892b0; margin-bottom: 16px;">Buttons communicate actions users can take</div>
+          <!-- Interactive playground -->
+          <div style="background: #0f0f23; border: 1px solid #2a2a4a; border-radius: 8px; overflow: hidden;">
+            <div style="padding: 24px; display: flex; gap: 8px; align-items: center; justify-content: center;">
+              <div style="background: #6366f1; color: white; padding: 8px 16px; border-radius: 20px; font-size: 13px;">Filled</div>
+              <div style="border: 1px solid #4a5568; color: #818cf8; padding: 8px 16px; border-radius: 20px; font-size: 13px;">Outlined</div>
+              <div style="color: #818cf8; padding: 8px 16px; font-size: 13px;">Text</div>
+            </div>
+            <div style="border-top: 1px solid #2a2a4a; padding: 12px 16px; background: #1a1a2e; display: flex; gap: 8px; flex-wrap: wrap;">
+              <span style="background: #2a2a4a; color: #a78bfa; padding: 2px 8px; border-radius: 4px; font-size: 11px;">Variant: Filled</span>
+              <span style="background: #2a2a4a; color: #a78bfa; padding: 2px 8px; border-radius: 4px; font-size: 11px;">Size: Small</span>
+              <span style="background: #2a2a4a; color: #a78bfa; padding: 2px 8px; border-radius: 4px; font-size: 11px;">Shape: Round</span>
+            </div>
+            <div style="border-top: 1px solid #2a2a4a; padding: 12px 16px; background: #0d1117;">
+              <code style="color: #7ee787; font-size: 11px;">&lt;PrismButton Variant="Filled" /&gt;</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Sidebar + Single Page per Component</h3>
+      <p>Fixed sidebar with category groups. Each component gets a dedicated page with playground, props table, and examples. Classic docs pattern (MUI, Chakra).</p>
+    </div>
+  </div>
+
+  <!-- Option B -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 0; overflow: hidden;">
+      <div style="display: flex; height: 280px; font-size: 12px; font-family: monospace; background: #1a1a2e;">
+        <!-- Sidebar -->
+        <div style="width: 220px; background: #16213e; color: #8892b0; padding: 16px; border-right: 1px solid #2a2a4a; overflow: hidden;">
+          <div style="font-weight: 700; color: #ccd6f6; font-size: 14px; margin-bottom: 16px;">🔷 Prism UI</div>
+          <div style="font-size: 11px; text-transform: uppercase; color: #4a5568; margin-bottom: 8px; font-weight: 600;">Components</div>
+          <div style="padding: 4px 8px; margin-bottom: 2px; background: rgba(99,102,241,0.15); color: #818cf8; border-radius: 4px;">Button</div>
+          <div style="padding: 4px 8px; margin-bottom: 2px; color: #8892b0;">Card</div>
+          <div style="padding: 4px 8px; margin-bottom: 2px; color: #8892b0;">TextField</div>
+        </div>
+        <!-- Main with TOC -->
+        <div style="flex: 1; display: flex; overflow: hidden;">
+          <div style="flex: 1; padding: 20px; color: #ccd6f6; overflow: hidden;">
+            <div style="font-size: 22px; font-weight: 700; margin-bottom: 16px;">Button</div>
+            <!-- Section: Variants -->
+            <div style="margin-bottom: 16px;">
+              <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #818cf8;">Variants</div>
+              <div style="background: #0f0f23; border: 1px solid #2a2a4a; border-radius: 8px; padding: 16px; display: flex; gap: 8px; margin-bottom: 8px;">
+                <div style="background: #6366f1; color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px;">Filled</div>
+                <div style="border: 1px solid #4a5568; color: #818cf8; padding: 6px 14px; border-radius: 20px; font-size: 12px;">Outlined</div>
+                <div style="color: #818cf8; padding: 6px 14px; font-size: 12px;">Text</div>
+              </div>
+              <div style="background: #0d1117; border: 1px solid #2a2a4a; border-radius: 0 0 8px 8px; padding: 8px 12px;">
+                <code style="color: #7ee787; font-size: 11px;">&lt;PrismButton Variant="Filled" /&gt;</code>
+              </div>
+            </div>
+            <!-- Section: Sizes -->
+            <div>
+              <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #818cf8;">Sizes</div>
+              <div style="background: #0f0f23; border: 1px solid #2a2a4a; border-radius: 8px; padding: 16px; display: flex; gap: 8px; align-items: center;">
+                <div style="background: #6366f1; color: white; padding: 4px 10px; border-radius: 16px; font-size: 11px;">XS</div>
+                <div style="background: #6366f1; color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px;">SM</div>
+                <div style="background: #6366f1; color: white; padding: 10px 20px; border-radius: 24px; font-size: 14px;">MD</div>
+              </div>
+            </div>
+          </div>
+          <!-- Right TOC -->
+          <div style="width: 140px; padding: 20px 12px; border-left: 1px solid #2a2a4a; color: #4a5568; font-size: 11px;">
+            <div style="font-weight: 600; margin-bottom: 8px; color: #8892b0;">On this page</div>
+            <div style="margin-bottom: 4px; color: #818cf8;">Variants</div>
+            <div style="margin-bottom: 4px;">Sizes</div>
+            <div style="margin-bottom: 4px;">Shapes</div>
+            <div style="margin-bottom: 4px;">Icons</div>
+            <div style="margin-bottom: 4px;">Toggle</div>
+            <div style="margin-bottom: 4px;">Props</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Sidebar + Sections + Right TOC</h3>
+      <p>Three-column layout. Left sidebar for nav, center for sections (one per prop/feature with preview + code), right rail for "on this page" jump links. Each section is a self-contained showcase. (Radix, Shadcn pattern).</p>
+    </div>
+  </div>
+
+  <!-- Option C -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 0; overflow: hidden;">
+      <div style="height: 280px; font-size: 12px; font-family: monospace; background: #1a1a2e; display: flex; flex-direction: column;">
+        <!-- Top nav -->
+        <div style="display: flex; align-items: center; padding: 12px 20px; background: #16213e; border-bottom: 1px solid #2a2a4a; gap: 24px;">
+          <div style="font-weight: 700; color: #ccd6f6; font-size: 14px;">🔷 Prism UI</div>
+          <div style="color: #818cf8; font-size: 12px;">Components</div>
+          <div style="color: #8892b0; font-size: 12px;">Theming</div>
+          <div style="color: #8892b0; font-size: 12px;">Guide</div>
+          <div style="margin-left: auto; display: flex; gap: 12px; align-items: center;">
+            <div style="width: 24px; height: 24px; background: #6366f1; border-radius: 50%;"></div>
+            <span style="color: #8892b0; font-size: 11px;">☀/🌙</span>
+          </div>
+        </div>
+        <!-- Content with tabs -->
+        <div style="flex: 1; padding: 20px; color: #ccd6f6; overflow: hidden;">
+          <div style="display: flex; gap: 8px; margin-bottom: 4px;">
+            <span style="font-size: 11px; color: #4a5568;">Actions /</span>
+            <span style="font-size: 11px; color: #818cf8;">Button</span>
+          </div>
+          <div style="font-size: 22px; font-weight: 700; margin-bottom: 12px;">Button</div>
+          <!-- Tabs -->
+          <div style="display: flex; gap: 0; margin-bottom: 16px; border-bottom: 1px solid #2a2a4a;">
+            <div style="padding: 8px 16px; color: #818cf8; border-bottom: 2px solid #818cf8; font-size: 12px;">Playground</div>
+            <div style="padding: 8px 16px; color: #8892b0; font-size: 12px;">Examples</div>
+            <div style="padding: 8px 16px; color: #8892b0; font-size: 12px;">API</div>
+          </div>
+          <!-- Playground area -->
+          <div style="display: flex; gap: 16px; height: 140px;">
+            <!-- Preview -->
+            <div style="flex: 1; background: #0f0f23; border: 1px solid #2a2a4a; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <div style="background: #6366f1; color: white; padding: 8px 16px; border-radius: 20px; font-size: 13px;">Button</div>
+            </div>
+            <!-- Controls panel -->
+            <div style="width: 200px; background: #0f0f23; border: 1px solid #2a2a4a; border-radius: 8px; padding: 12px; font-size: 11px; color: #8892b0;">
+              <div style="margin-bottom: 8px;">
+                <div style="color: #ccd6f6; margin-bottom: 4px;">Variant</div>
+                <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                  <span style="background: #6366f1; color: white; padding: 2px 8px; border-radius: 4px;">Filled</span>
+                  <span style="background: #2a2a4a; padding: 2px 8px; border-radius: 4px;">Outlined</span>
+                  <span style="background: #2a2a4a; padding: 2px 8px; border-radius: 4px;">Text</span>
+                </div>
+              </div>
+              <div style="margin-bottom: 8px;">
+                <div style="color: #ccd6f6; margin-bottom: 4px;">Size</div>
+                <div style="display: flex; gap: 4px;">
+                  <span style="background: #2a2a4a; padding: 2px 8px; border-radius: 4px;">XS</span>
+                  <span style="background: #6366f1; color: white; padding: 2px 8px; border-radius: 4px;">SM</span>
+                  <span style="background: #2a2a4a; padding: 2px 8px; border-radius: 4px;">MD</span>
+                </div>
+              </div>
+              <div>
+                <div style="color: #ccd6f6; margin-bottom: 4px;">Disabled</div>
+                <div style="width: 32px; height: 16px; background: #2a2a4a; border-radius: 8px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Top Nav + Tabbed Pages</h3>
+      <p>Top navigation bar with theme controls, breadcrumb trail. Each component has tabs: Playground (interactive), Examples (static showcases), API (props table). Controls panel on the right side. (Material Web, Angular Material pattern).</p>
+    </div>
+  </div>
+</div>

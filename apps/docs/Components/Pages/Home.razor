@@ -1,6 +1,5 @@
 @page "/"
 @layout MarketingLayout
-@inject IJSRuntime JSRuntime
 
 <PageTitle>Prism UI - Material You Design System</PageTitle>
 
@@ -300,26 +299,3 @@
     </div>
 </section>
 
-@* ═══════════════════════════════════════════════════════════════════
-   SCROLL ANIMATIONS — wire up IntersectionObserver
-   ═══════════════════════════════════════════════════════════════════ *@
-@code {
-    private IJSObjectReference? _scrollModule;
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            try
-            {
-                _scrollModule = await JSRuntime.InvokeAsync<IJSObjectReference>(
-                    "import", "./js/scroll-animations.js");
-                await _scrollModule.InvokeVoidAsync("initScrollAnimations");
-            }
-            catch
-            {
-                // Scroll animations are progressive enhancement — not critical
-            }
-        }
-    }
-}

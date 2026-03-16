@@ -1,0 +1,222 @@
+<h2>Section 2: Reusable Component Showcase System</h2>
+<p class="subtitle">The building blocks for documenting any Prism UI component</p>
+
+<div class="section">
+  <h3>Showcase Components (Blazor)</h3>
+  <p style="color: #8892b0; font-size: 14px; margin-bottom: 16px;">
+    A set of reusable Blazor components that you compose to build any component documentation page. Each showcase component handles rendering the preview, generating the code snippet, and managing interactive state.
+  </p>
+
+  <div class="mockup">
+    <div class="mockup-header">ComponentPage — Full page for one component</div>
+    <div class="mockup-body" style="padding: 0; font-family: monospace; font-size: 12px;">
+      <div style="display: flex; height: 400px;">
+        <!-- Main content area -->
+        <div style="flex: 1; padding: 24px; overflow-y: auto; color: #ccd6f6;">
+          <!-- Header -->
+          <div style="margin-bottom: 24px;">
+            <div style="display: flex; gap: 8px; color: #4a5568; font-size: 11px; margin-bottom: 4px;">
+              <span>Actions</span><span>/</span><span style="color: #818cf8;">Button</span>
+            </div>
+            <div style="font-size: 28px; font-weight: 700;">Button</div>
+            <div style="color: #8892b0; margin-top: 4px;">Buttons let people take action and make choices with a single tap.</div>
+          </div>
+
+          <!-- Playground Section -->
+          <div style="margin-bottom: 24px;">
+            <div style="font-size: 16px; font-weight: 600; color: #818cf8; margin-bottom: 12px; padding-top: 8px; border-top: 1px solid #2a2a4a;" id="playground">🎮 Interactive Playground</div>
+            <div style="background: #0f0f23; border: 1px solid #2a2a4a; border-radius: 12px; overflow: hidden;">
+              <!-- Preview -->
+              <div style="padding: 40px; display: flex; align-items: center; justify-content: center; min-height: 120px; background: repeating-conic-gradient(#1a1a2e 0% 25%, #0f0f23 0% 50%) 50% / 20px 20px;">
+                <div style="background: #6366f1; color: white; padding: 10px 24px; border-radius: 24px; font-size: 14px; font-weight: 500; box-shadow: 0 2px 8px rgba(99,102,241,0.3);">Button</div>
+              </div>
+              <!-- Controls -->
+              <div style="padding: 16px; border-top: 1px solid #2a2a4a; background: #111827; display: flex; gap: 24px; flex-wrap: wrap;">
+                <div>
+                  <div style="color: #8892b0; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Variant</div>
+                  <div style="display: flex; gap: 4px;">
+                    <span style="background: #6366f1; color: white; padding: 4px 10px; border-radius: 6px; font-size: 11px;">Filled</span>
+                    <span style="background: #1e293b; color: #8892b0; padding: 4px 10px; border-radius: 6px; font-size: 11px;">Outlined</span>
+                    <span style="background: #1e293b; color: #8892b0; padding: 4px 10px; border-radius: 6px; font-size: 11px;">Text</span>
+                    <span style="background: #1e293b; color: #8892b0; padding: 4px 10px; border-radius: 6px; font-size: 11px;">Elevated</span>
+                    <span style="background: #1e293b; color: #8892b0; padding: 4px 10px; border-radius: 6px; font-size: 11px;">Tonal</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="color: #8892b0; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Size</div>
+                  <div style="display: flex; gap: 4px;">
+                    <span style="background: #1e293b; color: #8892b0; padding: 4px 10px; border-radius: 6px; font-size: 11px;">XS</span>
+                    <span style="background: #6366f1; color: white; padding: 4px 10px; border-radius: 6px; font-size: 11px;">SM</span>
+                    <span style="background: #1e293b; color: #8892b0; padding: 4px 10px; border-radius: 6px; font-size: 11px;">MD</span>
+                    <span style="background: #1e293b; color: #8892b0; padding: 4px 10px; border-radius: 6px; font-size: 11px;">LG</span>
+                    <span style="background: #1e293b; color: #8892b0; padding: 4px 10px; border-radius: 6px; font-size: 11px;">XL</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="color: #8892b0; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Options</div>
+                  <div style="display: flex; gap: 8px; align-items: center;">
+                    <label style="display: flex; gap: 4px; align-items: center; color: #8892b0; font-size: 11px;">
+                      <div style="width: 32px; height: 18px; background: #1e293b; border-radius: 9px; position: relative;">
+                        <div style="width: 14px; height: 14px; background: #4a5568; border-radius: 50%; position: absolute; top: 2px; left: 2px;"></div>
+                      </div>
+                      Disabled
+                    </label>
+                    <label style="display: flex; gap: 4px; align-items: center; color: #8892b0; font-size: 11px;">
+                      <div style="width: 32px; height: 18px; background: #1e293b; border-radius: 9px; position: relative;">
+                        <div style="width: 14px; height: 14px; background: #4a5568; border-radius: 50%; position: absolute; top: 2px; left: 2px;"></div>
+                      </div>
+                      Icon
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <!-- Code output -->
+              <div style="padding: 16px; border-top: 1px solid #2a2a4a; background: #0d1117; display: flex; justify-content: space-between; align-items: flex-start;">
+                <code style="color: #7ee787; font-size: 12px; line-height: 1.6;">
+                  &lt;<span style="color: #ff7b72;">PrismButton</span> <span style="color: #79c0ff;">Variant</span>=<span style="color: #a5d6ff;">"Filled"</span> <span style="color: #79c0ff;">Size</span>=<span style="color: #a5d6ff;">"Small"</span> <span style="color: #79c0ff;">Text</span>=<span style="color: #a5d6ff;">"Button"</span> /&gt;
+                </code>
+                <span style="color: #4a5568; font-size: 11px; cursor: pointer; padding: 4px 8px; border: 1px solid #2a2a4a; border-radius: 4px;">📋 Copy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Static Example Section -->
+          <div style="margin-bottom: 24px;">
+            <div style="font-size: 16px; font-weight: 600; color: #818cf8; margin-bottom: 12px; padding-top: 8px; border-top: 1px solid #2a2a4a;" id="variants">Variants</div>
+            <div style="background: #0f0f23; border: 1px solid #2a2a4a; border-radius: 12px; overflow: hidden;">
+              <div style="padding: 24px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <div style="background: #6366f1; color: white; padding: 8px 18px; border-radius: 20px; font-size: 13px;">Filled</div>
+                <div style="border: 2px solid #4a5568; color: #818cf8; padding: 8px 18px; border-radius: 20px; font-size: 13px;">Outlined</div>
+                <div style="color: #818cf8; padding: 8px 18px; font-size: 13px;">Text</div>
+                <div style="background: #1e293b; color: #818cf8; padding: 8px 18px; border-radius: 20px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,0.3);">Elevated</div>
+                <div style="background: #312e81; color: #c4b5fd; padding: 8px 18px; border-radius: 20px; font-size: 13px;">Tonal</div>
+              </div>
+              <!-- Collapsible code -->
+              <div style="border-top: 1px solid #2a2a4a;">
+                <div style="padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; background: #111827;">
+                  <span style="color: #8892b0; font-size: 12px;">▾ Show code</span>
+                  <span style="color: #4a5568; font-size: 11px;">📋 Copy</span>
+                </div>
+                <div style="padding: 16px; background: #0d1117;">
+                  <code style="color: #7ee787; font-size: 11px; line-height: 1.8; white-space: pre;">&lt;<span style="color: #ff7b72;">PrismButton</span> <span style="color: #79c0ff;">Variant</span>=<span style="color: #a5d6ff;">"Filled"</span> <span style="color: #79c0ff;">Text</span>=<span style="color: #a5d6ff;">"Filled"</span> /&gt;
+&lt;<span style="color: #ff7b72;">PrismButton</span> <span style="color: #79c0ff;">Variant</span>=<span style="color: #a5d6ff;">"Outlined"</span> <span style="color: #79c0ff;">Text</span>=<span style="color: #a5d6ff;">"Outlined"</span> /&gt;
+&lt;<span style="color: #ff7b72;">PrismButton</span> <span style="color: #79c0ff;">Variant</span>=<span style="color: #a5d6ff;">"Text"</span> <span style="color: #79c0ff;">Text</span>=<span style="color: #a5d6ff;">"Text"</span> /&gt;</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Props Table -->
+          <div>
+            <div style="font-size: 16px; font-weight: 600; color: #818cf8; margin-bottom: 12px; padding-top: 8px; border-top: 1px solid #2a2a4a;" id="props">API Reference</div>
+            <div style="background: #0f0f23; border: 1px solid #2a2a4a; border-radius: 12px; overflow: hidden;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                <thead>
+                  <tr style="background: #111827; text-align: left;">
+                    <th style="padding: 10px 16px; color: #8892b0; font-weight: 600;">Prop</th>
+                    <th style="padding: 10px 16px; color: #8892b0; font-weight: 600;">Type</th>
+                    <th style="padding: 10px 16px; color: #8892b0; font-weight: 600;">Default</th>
+                    <th style="padding: 10px 16px; color: #8892b0; font-weight: 600;">Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-top: 1px solid #2a2a4a;">
+                    <td style="padding: 10px 16px; color: #f59e0b; font-family: monospace;">Variant</td>
+                    <td style="padding: 10px 16px; color: #818cf8; font-family: monospace;">ButtonVariant</td>
+                    <td style="padding: 10px 16px; color: #8892b0; font-family: monospace;">Filled</td>
+                    <td style="padding: 10px 16px; color: #ccd6f6;">Visual style variant</td>
+                  </tr>
+                  <tr style="border-top: 1px solid #2a2a4a;">
+                    <td style="padding: 10px 16px; color: #f59e0b; font-family: monospace;">Size</td>
+                    <td style="padding: 10px 16px; color: #818cf8; font-family: monospace;">ButtonSize</td>
+                    <td style="padding: 10px 16px; color: #8892b0; font-family: monospace;">Small</td>
+                    <td style="padding: 10px 16px; color: #ccd6f6;">Button size</td>
+                  </tr>
+                  <tr style="border-top: 1px solid #2a2a4a;">
+                    <td style="padding: 10px 16px; color: #f59e0b; font-family: monospace;">Text</td>
+                    <td style="padding: 10px 16px; color: #818cf8; font-family: monospace;">string?</td>
+                    <td style="padding: 10px 16px; color: #8892b0; font-family: monospace;">null</td>
+                    <td style="padding: 10px 16px; color: #ccd6f6;">Button label text</td>
+                  </tr>
+                  <tr style="border-top: 1px solid #2a2a4a;">
+                    <td style="padding: 10px 16px; color: #f59e0b; font-family: monospace;">OnClick</td>
+                    <td style="padding: 10px 16px; color: #818cf8; font-family: monospace;">EventCallback</td>
+                    <td style="padding: 10px 16px; color: #8892b0; font-family: monospace;">—</td>
+                    <td style="padding: 10px 16px; color: #ccd6f6;">Click event handler</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right TOC -->
+        <div style="width: 160px; padding: 24px 16px; border-left: 1px solid #2a2a4a; color: #8892b0; font-size: 12px; flex-shrink: 0;">
+          <div style="font-weight: 600; color: #ccd6f6; margin-bottom: 12px;">On this page</div>
+          <div style="margin-bottom: 8px; color: #818cf8; padding-left: 8px; border-left: 2px solid #818cf8;">Playground</div>
+          <div style="margin-bottom: 8px; padding-left: 8px;">Variants</div>
+          <div style="margin-bottom: 8px; padding-left: 8px;">Sizes</div>
+          <div style="margin-bottom: 8px; padding-left: 8px;">Shapes</div>
+          <div style="margin-bottom: 8px; padding-left: 8px;">Icons</div>
+          <div style="margin-bottom: 8px; padding-left: 8px;">Toggle</div>
+          <div style="margin-bottom: 8px; padding-left: 8px;">Disabled</div>
+          <div style="margin-bottom: 8px; padding-left: 8px;">API Reference</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Reusable Showcase Components</h3>
+  <p style="color: #8892b0; font-size: 14px; margin-bottom: 16px;">These Blazor components compose to build any component page:</p>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <div style="background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 8px; padding: 16px;">
+      <div style="color: #4ade80; font-weight: 700; font-size: 14px; margin-bottom: 6px;">ComponentPlayground</div>
+      <div style="color: #8892b0; font-size: 12px; line-height: 1.6;">
+        Interactive sandbox. Renders the component live, shows prop controls below, auto-generates code snippet. The core reusable piece.
+      </div>
+      <code style="display: block; margin-top: 8px; color: #7ee787; font-size: 11px; background: #0d1117; padding: 8px; border-radius: 4px;">
+        &lt;ComponentPlayground&gt;<br>
+        &nbsp;&nbsp;&lt;Preview&gt;...&lt;/Preview&gt;<br>
+        &nbsp;&nbsp;&lt;Controls&gt;...&lt;/Controls&gt;<br>
+        &lt;/ComponentPlayground&gt;
+      </code>
+    </div>
+
+    <div style="background: rgba(129, 140, 248, 0.08); border: 1px solid rgba(129, 140, 248, 0.2); border-radius: 8px; padding: 16px;">
+      <div style="color: #818cf8; font-weight: 700; font-size: 14px; margin-bottom: 6px;">ComponentExample</div>
+      <div style="color: #8892b0; font-size: 12px; line-height: 1.6;">
+        Static showcase section. Renders components + collapsible code snippet. For showing specific features (all variants, all sizes, etc).
+      </div>
+      <code style="display: block; margin-top: 8px; color: #7ee787; font-size: 11px; background: #0d1117; padding: 8px; border-radius: 4px;">
+        &lt;ComponentExample Title="Variants"<br>
+        &nbsp;&nbsp;Code="@code"&gt;<br>
+        &nbsp;&nbsp;&lt;Preview&gt;...&lt;/Preview&gt;<br>
+        &lt;/ComponentExample&gt;
+      </code>
+    </div>
+
+    <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 8px; padding: 16px;">
+      <div style="color: #f59e0b; font-weight: 700; font-size: 14px; margin-bottom: 6px;">PropsTable</div>
+      <div style="color: #8892b0; font-size: 12px; line-height: 1.6;">
+        Auto-generated API reference table. Reads [Parameter] attributes via reflection. Shows prop name, type, default, and description from XML docs.
+      </div>
+      <code style="display: block; margin-top: 8px; color: #7ee787; font-size: 11px; background: #0d1117; padding: 8px; border-radius: 4px;">
+        &lt;PropsTable For="typeof(PrismButton)" /&gt;
+      </code>
+    </div>
+
+    <div style="background: rgba(236, 72, 153, 0.08); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 8px; padding: 16px;">
+      <div style="color: #ec4899; font-weight: 700; font-size: 14px; margin-bottom: 6px;">CodeBlock</div>
+      <div style="color: #8892b0; font-size: 12px; line-height: 1.6;">
+        Syntax-highlighted code display with copy-to-clipboard. Used inside ComponentExample and ComponentPlayground. Razor syntax highlighting.
+      </div>
+      <code style="display: block; margin-top: 8px; color: #7ee787; font-size: 11px; background: #0d1117; padding: 8px; border-radius: 4px;">
+        &lt;CodeBlock Language="razor"<br>
+        &nbsp;&nbsp;Code="@snippet" /&gt;
+      </code>
+    </div>
+  </div>
+</div>

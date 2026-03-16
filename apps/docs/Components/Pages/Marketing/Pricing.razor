@@ -1,6 +1,5 @@
 @page "/pricing"
 @layout MarketingLayout
-@inject IJSRuntime JSRuntime
 
 <PageTitle>Pricing — Prism UI</PageTitle>
 
@@ -329,23 +328,3 @@
     </div>
 </section>
 
-@code {
-    private IJSObjectReference? _scrollModule;
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            try
-            {
-                _scrollModule = await JSRuntime.InvokeAsync<IJSObjectReference>(
-                    "import", "./js/scroll-animations.js");
-                await _scrollModule.InvokeVoidAsync("initScrollAnimations");
-            }
-            catch
-            {
-                // Scroll animations are progressive enhancement — not critical
-            }
-        }
-    }
-}

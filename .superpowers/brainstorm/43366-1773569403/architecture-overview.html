@@ -1,0 +1,110 @@
+<h2>Site Architecture Overview</h2>
+<p class="subtitle">Prism UI — Marketing + Docs as a Blazor Server SSR app</p>
+
+<div class="section">
+  <h3>Site Map & Layout Zones</h3>
+  <div class="mockup">
+    <div class="mockup-header">Route Structure</div>
+    <div class="mockup-body" style="padding: 24px; font-family: monospace; font-size: 13px; line-height: 2;">
+      <div style="color: #818cf8; font-weight: 700; margin-bottom: 4px;">MARKETING LAYOUT (Top nav + footer, SSR static)</div>
+      <div style="padding-left: 20px; color: #ccd6f6;">
+        <div><span style="color: #4ade80;">/</span> — Landing (hero, features preview, CTA)</div>
+        <div><span style="color: #4ade80;">/features</span> — Detailed feature breakdown</div>
+        <div><span style="color: #4ade80;">/pricing</span> — Plans & pricing</div>
+        <div><span style="color: #4ade80;">/about</span> — Team & brand story</div>
+        <div><span style="color: #4ade80;">/blog</span> — Blog listing</div>
+        <div><span style="color: #4ade80;">/blog/{slug}</span> — Blog post</div>
+        <div><span style="color: #4ade80;">/changelog</span> — Release history</div>
+      </div>
+      <div style="color: #f59e0b; font-weight: 700; margin: 16px 0 4px;">DOCS LAYOUT (Sidebar + TOC + content, Interactive Blazor)</div>
+      <div style="padding-left: 20px; color: #ccd6f6;">
+        <div><span style="color: #4ade80;">/docs</span> — Getting started overview</div>
+        <div><span style="color: #4ade80;">/docs/installation</span> — Setup guide</div>
+        <div><span style="color: #4ade80;">/docs/theming</span> — Theme system docs</div>
+        <div><span style="color: #4ade80;">/docs/components/{name}</span> — Component pages (Layout B)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Layout Architecture</h3>
+  <div class="split">
+    <div class="mockup">
+      <div class="mockup-header">Marketing Layout (SSR)</div>
+      <div class="mockup-body" style="padding: 0; height: 240px;">
+        <div style="display: flex; flex-direction: column; height: 100%; font-size: 11px; font-family: monospace;">
+          <!-- Top nav -->
+          <div style="padding: 12px 20px; background: #16213e; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid #2a2a4a;">
+            <span style="color: #ccd6f6; font-weight: 700;">🔷 Prism UI</span>
+            <span style="color: #8892b0;">Features</span>
+            <span style="color: #8892b0;">Pricing</span>
+            <span style="color: #818cf8;">Docs →</span>
+            <span style="color: #8892b0;">Blog</span>
+            <div style="margin-left: auto; display: flex; gap: 8px;">
+              <span style="background: #6366f1; color: white; padding: 4px 12px; border-radius: 6px;">Get Started</span>
+            </div>
+          </div>
+          <!-- Content -->
+          <div style="flex: 1; background: #0f0f23; display: flex; align-items: center; justify-content: center; color: #4a5568;">
+            @Body (full width, SSR rendered)
+          </div>
+          <!-- Footer -->
+          <div style="padding: 12px 20px; background: #16213e; color: #4a5568; border-top: 1px solid #2a2a4a; text-align: center;">
+            Footer — links, social, copyright
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">Docs Layout (Interactive)</div>
+      <div class="mockup-body" style="padding: 0; height: 240px;">
+        <div style="display: flex; flex-direction: column; height: 100%; font-size: 11px; font-family: monospace;">
+          <!-- Same top nav -->
+          <div style="padding: 12px 20px; background: #16213e; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid #2a2a4a;">
+            <span style="color: #ccd6f6; font-weight: 700;">🔷 Prism UI</span>
+            <span style="color: #8892b0;">Features</span>
+            <span style="color: #8892b0;">Pricing</span>
+            <span style="color: #818cf8; font-weight: 600;">Docs</span>
+            <span style="color: #8892b0;">Blog</span>
+          </div>
+          <!-- Three column -->
+          <div style="flex: 1; display: flex; background: #0f0f23;">
+            <div style="width: 180px; background: #16213e; padding: 12px; border-right: 1px solid #2a2a4a; color: #8892b0; font-size: 10px;">
+              <div style="color: #4a5568; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Getting Started</div>
+              <div style="padding: 3px 6px;">Installation</div>
+              <div style="padding: 3px 6px;">Theming</div>
+              <div style="color: #4a5568; font-weight: 600; text-transform: uppercase; margin: 8px 0 6px;">Actions</div>
+              <div style="padding: 3px 6px; background: rgba(99,102,241,0.15); color: #818cf8; border-radius: 3px;">Button</div>
+            </div>
+            <div style="flex: 1; color: #4a5568; display: flex; align-items: center; justify-content: center;">
+              @Body (interactive)
+            </div>
+            <div style="width: 120px; padding: 12px; border-left: 1px solid #2a2a4a; color: #4a5568; font-size: 10px;">
+              <div style="font-weight: 600; margin-bottom: 6px; color: #8892b0;">On this page</div>
+              <div style="margin-bottom: 3px;">Variants</div>
+              <div style="margin-bottom: 3px;">Sizes</div>
+              <div style="margin-bottom: 3px;">Props</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Render Mode Strategy (.NET 8)</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+    <div style="background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.3); border-radius: 8px; padding: 16px;">
+      <div style="color: #4ade80; font-weight: 600; margin-bottom: 8px;">Static SSR Pages</div>
+      <div style="color: #ccd6f6; font-size: 13px;">Landing, Features, Pricing, About, Blog, Changelog</div>
+      <div style="color: #8892b0; font-size: 12px; margin-top: 8px;">Fast first paint, SEO-friendly, no WebSocket needed. Server renders HTML once.</div>
+    </div>
+    <div style="background: rgba(129, 140, 248, 0.1); border: 1px solid rgba(129, 140, 248, 0.3); border-radius: 8px; padding: 16px;">
+      <div style="color: #818cf8; font-weight: 600; margin-bottom: 8px;">Interactive Server Pages</div>
+      <div style="color: #ccd6f6; font-size: 13px;">Docs component pages (playground, prop controls, live previews)</div>
+      <div style="color: #8892b0; font-size: 12px; margin-top: 8px;">SignalR connection for real-time interactivity. Theme switching, prop toggling, code generation.</div>
+    </div>
+  </div>
+</div>

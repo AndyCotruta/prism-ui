@@ -1,0 +1,216 @@
+<h2>Section 3: Landing Page Design</h2>
+<p class="subtitle">Premium, clean, animated — system dark/light theme</p>
+
+<div class="section">
+  <h3>Hero Section</h3>
+  <div class="mockup">
+    <div class="mockup-header">Above the fold — first impression</div>
+    <div class="mockup-body" style="padding: 0; overflow: hidden;">
+      <!-- Dark version -->
+      <div style="background: linear-gradient(180deg, #0a0a1a 0%, #111827 100%); padding: 0; position: relative; overflow: hidden;">
+        <!-- Nav -->
+        <div style="display: flex; align-items: center; padding: 16px 40px; font-family: system-ui; font-size: 13px; position: relative; z-index: 1;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 28px; height: 28px; background: linear-gradient(135deg, #818cf8, #6366f1); border-radius: 6px;"></div>
+            <span style="color: #f1f5f9; font-weight: 700; font-size: 15px; letter-spacing: -0.3px;">Prism UI</span>
+          </div>
+          <div style="display: flex; gap: 28px; margin-left: 48px;">
+            <span style="color: #94a3b8;">Features</span>
+            <span style="color: #94a3b8;">Pricing</span>
+            <span style="color: #94a3b8;">Docs</span>
+            <span style="color: #94a3b8;">Blog</span>
+          </div>
+          <div style="margin-left: auto; display: flex; gap: 12px; align-items: center;">
+            <span style="color: #94a3b8; font-size: 12px;">☀ / 🌙</span>
+            <span style="color: #94a3b8;">Sign in</span>
+            <span style="background: #6366f1; color: white; padding: 8px 18px; border-radius: 8px; font-weight: 500;">Get Started</span>
+          </div>
+        </div>
+
+        <!-- Ambient glow effect -->
+        <div style="position: absolute; top: 60px; left: 50%; transform: translateX(-50%); width: 600px; height: 300px; background: radial-gradient(ellipse, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none;"></div>
+
+        <!-- Hero content -->
+        <div style="text-align: center; padding: 60px 40px 20px; position: relative; z-index: 1; font-family: system-ui;">
+          <!-- Badge -->
+          <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2); border-radius: 20px; padding: 6px 16px; margin-bottom: 20px;">
+            <span style="width: 6px; height: 6px; background: #4ade80; border-radius: 50%; display: inline-block;"></span>
+            <span style="color: #94a3b8; font-size: 12px;">v0.1 — Now in public alpha</span>
+          </div>
+
+          <h1 style="color: #f1f5f9; font-size: 48px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; margin: 0 auto 16px; max-width: 700px;">
+            Build beautiful interfaces<br>
+            <span style="background: linear-gradient(135deg, #818cf8 0%, #a78bfa 50%, #c084fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">with Material You</span>
+          </h1>
+
+          <p style="color: #64748b; font-size: 17px; line-height: 1.6; max-width: 520px; margin: 0 auto 32px;">
+            A cross-framework design system that brings Google's Material You theming to Blazor, React, and Vue. One seed color. Infinite possibilities.
+          </p>
+
+          <div style="display: flex; gap: 12px; justify-content: center; margin-bottom: 40px;">
+            <span style="background: #6366f1; color: white; padding: 12px 28px; border-radius: 10px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 16px rgba(99,102,241,0.3);">Get Started →</span>
+            <span style="background: rgba(255,255,255,0.05); color: #cbd5e1; padding: 12px 28px; border-radius: 10px; font-weight: 500; font-size: 15px; border: 1px solid rgba(255,255,255,0.1);">View Components</span>
+          </div>
+
+          <!-- Code preview -->
+          <div style="max-width: 480px; margin: 0 auto; background: #0d1117; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; text-align: left; font-family: monospace; font-size: 13px; line-height: 1.8; box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+            <div style="display: flex; gap: 6px; margin-bottom: 12px;">
+              <div style="width: 10px; height: 10px; border-radius: 50%; background: #ef4444;"></div>
+              <div style="width: 10px; height: 10px; border-radius: 50%; background: #f59e0b;"></div>
+              <div style="width: 10px; height: 10px; border-radius: 50%; background: #22c55e;"></div>
+            </div>
+            <code>
+              <span style="color: #8b949e;">// One line. Full theme.</span><br>
+              <span style="color: #7ee787;">&lt;</span><span style="color: #ff7b72;">PrismThemeProvider</span> <span style="color: #79c0ff;">PrimaryColor</span>=<span style="color: #a5d6ff;">"#6750a4"</span><span style="color: #7ee787;">&gt;</span><br>
+              <span style="color: #8b949e;">&nbsp;&nbsp;</span><span style="color: #7ee787;">&lt;</span><span style="color: #ff7b72;">PrismButton</span> <span style="color: #79c0ff;">Text</span>=<span style="color: #a5d6ff;">"Hello, Prism"</span> <span style="color: #7ee787;">/&gt;</span><br>
+              <span style="color: #7ee787;">&lt;/</span><span style="color: #ff7b72;">PrismThemeProvider</span><span style="color: #7ee787;">&gt;</span>
+            </code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Features Section</h3>
+  <div class="mockup">
+    <div class="mockup-header">Below the fold — why Prism UI?</div>
+    <div class="mockup-body" style="padding: 40px; background: #0f172a; font-family: system-ui;">
+      <div style="text-align: center; margin-bottom: 32px;">
+        <div style="color: #818cf8; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;">Why Prism UI</div>
+        <div style="color: #f1f5f9; font-size: 28px; font-weight: 700; letter-spacing: -0.5px;">Everything you need, nothing you don't</div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+        <!-- Card 1 -->
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid #1e293b; border-radius: 12px; padding: 24px; transition: all 0.2s;">
+          <div style="width: 40px; height: 40px; background: rgba(99,102,241,0.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+            <span style="color: #818cf8; font-size: 20px;">🎨</span>
+          </div>
+          <div style="color: #f1f5f9; font-weight: 600; font-size: 15px; margin-bottom: 8px;">Dynamic Theming</div>
+          <div style="color: #64748b; font-size: 13px; line-height: 1.6;">One seed color generates your entire palette. Light & dark mode. Accessible contrast ratios. Powered by Material Color Utilities.</div>
+        </div>
+        <!-- Card 2 -->
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid #1e293b; border-radius: 12px; padding: 24px;">
+          <div style="width: 40px; height: 40px; background: rgba(74,222,128,0.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+            <span style="color: #4ade80; font-size: 20px;">🔀</span>
+          </div>
+          <div style="color: #f1f5f9; font-weight: 600; font-size: 15px; margin-bottom: 8px;">Cross-Framework</div>
+          <div style="color: #64748b; font-size: 13px; line-height: 1.6;">Same design language across Blazor, React, and Vue. Shared tokens, consistent behavior, unified documentation.</div>
+        </div>
+        <!-- Card 3 -->
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid #1e293b; border-radius: 12px; padding: 24px;">
+          <div style="width: 40px; height: 40px; background: rgba(245,158,11,0.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+            <span style="color: #f59e0b; font-size: 20px;">⚡</span>
+          </div>
+          <div style="color: #f1f5f9; font-weight: 600; font-size: 15px; margin-bottom: 8px;">Tailwind Native</div>
+          <div style="color: #64748b; font-size: 13px; line-height: 1.6;">Built on Tailwind CSS v4. No CSS-in-JS overhead. Tree-shakeable. Customize everything with utilities you already know.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Live Theme Demo Section</h3>
+  <div class="mockup">
+    <div class="mockup-header">Interactive — visitors change the seed color and watch components transform</div>
+    <div class="mockup-body" style="padding: 40px; background: #0f172a; font-family: system-ui;">
+      <div style="display: flex; gap: 32px; align-items: center;">
+        <!-- Left: explanation -->
+        <div style="flex: 1;">
+          <div style="color: #818cf8; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;">See it in action</div>
+          <div style="color: #f1f5f9; font-size: 24px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px;">One color. Full palette.</div>
+          <div style="color: #64748b; font-size: 14px; line-height: 1.7; margin-bottom: 20px;">Pick any color. Watch Prism UI generate a complete, accessible color system in real-time using Material You's color science.</div>
+          <!-- Color dots -->
+          <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; border-radius: 50%; background: #6366f1; border: 2px solid #818cf8; cursor: pointer;"></div>
+            <div style="width: 32px; height: 32px; border-radius: 50%; background: #ec4899; border: 2px solid transparent; cursor: pointer;"></div>
+            <div style="width: 32px; height: 32px; border-radius: 50%; background: #14b8a6; border: 2px solid transparent; cursor: pointer;"></div>
+            <div style="width: 32px; height: 32px; border-radius: 50%; background: #f59e0b; border: 2px solid transparent; cursor: pointer;"></div>
+            <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #ff0000, #00ff00, #0000ff); border: 2px solid transparent; cursor: pointer; font-size: 10px; display: flex; align-items: center; justify-content: center; color: white;">+</div>
+          </div>
+        </div>
+        <!-- Right: live component preview -->
+        <div style="flex: 1; background: #1e293b; border-radius: 16px; padding: 24px; border: 1px solid #334155;">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; gap: 8px;">
+              <div style="background: #6366f1; color: white; padding: 10px 20px; border-radius: 20px; font-size: 13px; font-weight: 500;">Primary</div>
+              <div style="border: 2px solid #4a5568; color: #818cf8; padding: 10px 20px; border-radius: 20px; font-size: 13px;">Outlined</div>
+              <div style="color: #818cf8; padding: 10px 20px; font-size: 13px;">Text</div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <div style="background: #312e81; color: #c4b5fd; padding: 10px 20px; border-radius: 20px; font-size: 13px;">Tonal</div>
+              <div style="background: #1e293b; color: #818cf8; padding: 10px 20px; border-radius: 20px; font-size: 13px; border: 1px solid #334155; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">Elevated</div>
+            </div>
+            <!-- Color chips -->
+            <div style="display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap;">
+              <div style="height: 28px; flex: 1; background: #6366f1; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 9px; color: white;">Primary</div>
+              <div style="height: 28px; flex: 1; background: #312e81; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #c4b5fd;">Secondary</div>
+              <div style="height: 28px; flex: 1; background: #4c1d95; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #e9d5ff;">Tertiary</div>
+              <div style="height: 28px; flex: 1; background: #1e293b; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #94a3b8;">Surface</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Page Sections (scroll order)</h3>
+  <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-family: system-ui;">
+    <div style="display: flex; align-items: center; gap: 12px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); border-radius: 8px; padding: 12px 16px;">
+      <span style="color: #818cf8; font-weight: 700; min-width: 20px;">1</span>
+      <span style="color: #f1f5f9; font-weight: 600; min-width: 160px;">Hero</span>
+      <span style="color: #64748b;">Headline, tagline, CTA buttons, code preview snippet</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); border-radius: 8px; padding: 12px 16px;">
+      <span style="color: #818cf8; font-weight: 700; min-width: 20px;">2</span>
+      <span style="color: #f1f5f9; font-weight: 600; min-width: 160px;">Social proof</span>
+      <span style="color: #64748b;">Framework logos (Blazor, React, Vue) + "Built with" badges</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); border-radius: 8px; padding: 12px 16px;">
+      <span style="color: #818cf8; font-weight: 700; min-width: 20px;">3</span>
+      <span style="color: #f1f5f9; font-weight: 600; min-width: 160px;">Feature cards</span>
+      <span style="color: #64748b;">3-column grid: Dynamic Theming, Cross-Framework, Tailwind Native</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); border-radius: 8px; padding: 12px 16px;">
+      <span style="color: #818cf8; font-weight: 700; min-width: 20px;">4</span>
+      <span style="color: #f1f5f9; font-weight: 600; min-width: 160px;">Live theme demo</span>
+      <span style="color: #64748b;">Interactive seed color picker + live component preview (the wow moment)</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); border-radius: 8px; padding: 12px 16px;">
+      <span style="color: #818cf8; font-weight: 700; min-width: 20px;">5</span>
+      <span style="color: #f1f5f9; font-weight: 600; min-width: 160px;">Code examples</span>
+      <span style="color: #64748b;">Side-by-side: install → theme → component. Developer-focused.</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); border-radius: 8px; padding: 12px 16px;">
+      <span style="color: #818cf8; font-weight: 700; min-width: 20px;">6</span>
+      <span style="color: #f1f5f9; font-weight: 600; min-width: 160px;">CTA / Footer</span>
+      <span style="color: #64748b;">Final call-to-action + footer with links, GitHub, social</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Animations & Polish</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px; font-family: system-ui;">
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid #1e293b; border-radius: 8px; padding: 16px;">
+      <div style="color: #f1f5f9; font-weight: 600; margin-bottom: 8px;">Scroll animations</div>
+      <div style="color: #64748b; line-height: 1.6;">Sections fade-up + slide on scroll into view. Staggered delays for grid items. CSS-only via @keyframes + IntersectionObserver (JS minimal).</div>
+    </div>
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid #1e293b; border-radius: 8px; padding: 16px;">
+      <div style="color: #f1f5f9; font-weight: 600; margin-bottom: 8px;">Hero ambient glow</div>
+      <div style="color: #64748b; line-height: 1.6;">Soft radial gradient behind hero text that subtly shifts with the seed color. Gives depth without being distracting.</div>
+    </div>
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid #1e293b; border-radius: 8px; padding: 16px;">
+      <div style="color: #f1f5f9; font-weight: 600; margin-bottom: 8px;">Theme transitions</div>
+      <div style="color: #64748b; line-height: 1.6;">When user changes seed color in the live demo, all components smoothly transition (CSS transition on color variables, ~300ms ease).</div>
+    </div>
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid #1e293b; border-radius: 8px; padding: 16px;">
+      <div style="color: #f1f5f9; font-weight: 600; margin-bottom: 8px;">Light ↔ Dark</div>
+      <div style="color: #64748b; line-height: 1.6;">System preference via prefers-color-scheme + manual toggle in nav. Smooth transition between modes (~200ms). Persisted to localStorage.</div>
+    </div>
+  </div>
+</div>

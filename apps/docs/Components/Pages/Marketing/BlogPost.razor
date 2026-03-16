@@ -1,6 +1,5 @@
 @page "/blog/{Slug}"
 @layout MarketingLayout
-@inject IJSRuntime JSRuntime
 
 <PageTitle>@(_post is not null ? $"{_post.Title} — Prism UI Blog" : "Post Not Found — Prism UI")</PageTitle>
 
@@ -282,27 +281,9 @@ else
     [Parameter] public string Slug { get; set; } = "";
 
     private BlogEntry? _post;
-    private IJSObjectReference? _scrollModule;
 
     protected override void OnParametersSet()
     {
         BlogRegistry.Posts.TryGetValue(Slug, out _post);
-    }
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            try
-            {
-                _scrollModule = await JSRuntime.InvokeAsync<IJSObjectReference>(
-                    "import", "./js/scroll-animations.js");
-                await _scrollModule.InvokeVoidAsync("initScrollAnimations");
-            }
-            catch
-            {
-                // Scroll animations are progressive enhancement — not critical
-            }
-        }
     }
 }

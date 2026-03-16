@@ -11,26 +11,26 @@
 
             @* Desktop nav links *@
             <div class="hidden items-center gap-1 md:flex">
-                <NavLink href="/features"
-                         class="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors duration-200 hover:bg-on-surface/8 hover:text-on-surface"
-                         ActiveClass="bg-primary/12 text-primary"
-                         Match="NavLinkMatch.Prefix">
-                    Features
-                </NavLink>
-                <NavLink href="/pricing"
-                         class="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors duration-200 hover:bg-on-surface/8 hover:text-on-surface"
-                         ActiveClass="bg-primary/12 text-primary"
-                         Match="NavLinkMatch.Prefix">
-                    Pricing
-                </NavLink>
                 <NavLink href="/docs"
-                         class="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors duration-200 hover:bg-on-surface/8 hover:text-on-surface"
+                         class="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors duration-200 hover:bg-on-surface/8 hover:text-on-surface no-underline"
                          ActiveClass="bg-primary/12 text-primary"
                          Match="NavLinkMatch.Prefix">
                     Docs
                 </NavLink>
+                <NavLink href="/docs/components/button"
+                         class="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors duration-200 hover:bg-on-surface/8 hover:text-on-surface no-underline"
+                         ActiveClass="bg-primary/12 text-primary"
+                         Match="NavLinkMatch.Prefix">
+                    Components
+                </NavLink>
+                <NavLink href="/features"
+                         class="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors duration-200 hover:bg-on-surface/8 hover:text-on-surface no-underline"
+                         ActiveClass="bg-primary/12 text-primary"
+                         Match="NavLinkMatch.Prefix">
+                    Features
+                </NavLink>
                 <NavLink href="/blog"
-                         class="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors duration-200 hover:bg-on-surface/8 hover:text-on-surface"
+                         class="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors duration-200 hover:bg-on-surface/8 hover:text-on-surface no-underline"
                          ActiveClass="bg-primary/12 text-primary"
                          Match="NavLinkMatch.Prefix">
                     Blog
@@ -62,14 +62,14 @@
     @* Mobile menu *@
     <div id="mobile-nav-menu" class="hidden border-t border-outline/20 bg-surface/95 backdrop-blur-md md:hidden">
         <div class="space-y-1 px-4 py-3">
-            <a href="/features" class="block rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface no-underline">
-                Features
-            </a>
-            <a href="/pricing" class="block rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface no-underline">
-                Pricing
-            </a>
             <a href="/docs" class="block rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface no-underline">
                 Docs
+            </a>
+            <a href="/docs/components/button" class="block rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface no-underline">
+                Components
+            </a>
+            <a href="/features" class="block rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface no-underline">
+                Features
             </a>
             <a href="/blog" class="block rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface no-underline">
                 Blog
